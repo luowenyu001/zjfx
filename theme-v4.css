@@ -1,0 +1,2038 @@
+/* theme-v4.css -- 不做笔录 现代警务多主题视觉层
+ * 4 套视觉皮肤统一架构：
+ *   - 日间默认：方案 A · 明蓝澄净 (data-bzl-light="clarity")
+ *   - 日间深栏：方案 C · 深蓝典藏 (data-bzl-light="flagship")
+ *   - 护眼模式：方案 B · 青瓷宣纸 (html.eye:not(.dark))
+ *   - 夜间模式：方案 D · 曜石护眼 (html.dark)
+ * 严格遵循护眼/夜间互斥、按钮统一规范、无大块空白、打印纯白隔离。 */
+:root{
+  --navy:#101D32; --navy2:#164E8E; --primary:#164E8E; --primary-dark:#123F74; --primary-bright:#2563EB; --primary-light:#EBF3FC;
+  --gold:#C6A14A; --gold-soft:rgba(198,161,74,.14);
+  --bg:#F4F7FB; --canvas:#F8FAFD; --surface:#FFFFFF; --border:#E2E9F2; --border-strong:#CFDCEB;
+  --text:#0F172A; --text-sub:#526277; --muted:#7D8DA3; --input-bg:#F8FAFD; --input-focus:#FFFFFF;
+  --ask:#C8322B; --ans:#164E8E; --green:#15803D; --green-soft:#E7F6EC; --amber:#B45309; --amber-soft:#FEF3DC;
+  --danger:#D1493F; --danger-soft:#FEECEB;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04);
+  --shadow-md:0 6px 18px rgba(15,23,42,.07);
+  /* 侧栏令牌（默认：方案 A 明蓝澄净 · 冰雾浅侧栏） */
+  --side-bg:#EEF3F9; --side-border:#DDE6F0;
+  --side-text:#475569; --side-muted:#8494A7; --side-hover:rgba(22,78,142,.06);
+  --side-active-bg:#FFFFFF; --side-active-text:#164E8E; --side-active-border:#CFE0F4;
+  --side-active-icon:#164E8E; --side-accent-bar:#164E8E;
+  --side-logo-bg:#164E8E; --side-logo-fg:#FFFFFF;
+  --side-foot-border:#DDE6F0; --side-foot-text:#64748B; --side-dot:#10B981;
+  /* 通用组件语义色（供资金分析/哈希/思维导图/OCR/语音/录屏复用） */
+  --bzl-warn-bg:#FFF8E6; --bzl-warn-bd:#E8C66B; --bzl-warn-fg:#7C4D0E;
+  --bzl-ok-bg:#ECFDF3; --bzl-ok-bd:#86EFAC; --bzl-ok-fg:#15803D;
+  --bzl-bad-bg:#FEF2F2; --bzl-bad-bd:#FCA5A5; --bzl-bad-fg:#B91C1C;
+  --bzl-node-in-bg:#DCFCE7; --bzl-node-in-bd:#86EFAC; --bzl-node-in-fg:#15803D;
+  --bzl-node-out-bg:#FEE2E2; --bzl-node-out-bd:#FCA5A5; --bzl-node-out-fg:#B91C1C;
+  --bzl-node-ctr-bg:#164E8E; --bzl-node-ctr-bd:#123F74;
+  --bzl-mm-bg:#FFFFFF; --bzl-mm-bd:#CBD5E1; --bzl-mm-group-bg:#DBEAFE; --bzl-mm-group-bd:#93C5FD;
+  --bzl-mm-cat-bg:#FEF3C7; --bzl-mm-cat-bd:#FCD34D; --bzl-mm-empty-bg:#F8FAFC; --bzl-mm-empty-bd:#E2E8F0;
+  --bzl-mm-edge:#94A3B8;
+  --bzl-rg-bg:#FFFFFF; --bzl-rg-muted-bg:#F8FAFC; --bzl-rg-stroke:#8A94A6; --bzl-rg-lbl-halo:#FFFFFF;
+  --bzl-paper-outer:#E8EEF6; --bzl-paper-bg:#FFFFFF; --bzl-paper-ink:#111827; --bzl-paper-line:rgba(15,23,42,.13);
+  --bzl-focus-ring:rgba(22,78,142,.16);
+}
+
+/* 方案 C · 深蓝典藏（日间可选深蓝侧栏皮肤） */
+html[data-bzl-light="flagship"]:not(.dark):not(.eye){
+  --primary:#1855A0; --primary-dark:#12427E; --primary-bright:#2563EB; --primary-light:#E8F0FB;
+  --bg:#F1F4F9; --canvas:#F4F6FA; --surface:#FFFFFF; --border:#DFE6F0; --border-strong:#C8D4E4;
+  --side-bg:linear-gradient(180deg,#0E1A2D 0%,#12233D 100%); --side-border:#1B2F4D;
+  --side-text:#CBD5E1; --side-muted:#7E92AE; --side-hover:rgba(255,255,255,.07);
+  --side-active-bg:rgba(255,255,255,.11); --side-active-text:#FFFFFF; --side-active-border:rgba(198,161,74,.48);
+  --side-active-icon:#E2C374; --side-accent-bar:#C6A14A;
+  --side-logo-bg:#1D5EB0; --side-logo-fg:#FFFFFF;
+  --side-foot-border:rgba(255,255,255,.10); --side-foot-text:rgba(203,213,225,.70); --side-dot:#34D399;
+}
+
+body{
+  font-family:"Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;
+  background:var(--canvas);
+  color:var(--text);
+}
+#appShell{ background:var(--bg); }
+
+/* ============ 左侧导航栏 192px ============ */
+.bzl-sidebar{
+  width:192px; flex:none; align-self:stretch;
+  background:var(--side-bg);
+  border-right:1px solid var(--side-border);
+  display:flex; flex-direction:column; color:var(--side-text); user-select:none;
+}
+.bzl-brand{ display:flex; align-items:center; gap:11px; padding:18px 14px 14px; }
+.bzl-brand .bzl-logo{
+  width:38px; height:38px; flex:none;
+  background:var(--side-logo-bg); border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--side-logo-fg); font-size:20px; font-weight:800;
+  box-shadow:0 2px 8px rgba(15,23,42,.18);
+}
+.bzl-brand .bzl-name{ font-size:16px; font-weight:700; letter-spacing:1.2px; line-height:1.25; color:var(--text); }
+.bzl-brand .bzl-ver{ font-size:11.5px; color:var(--side-muted); letter-spacing:.4px; margin-top:2px; }
+html[data-bzl-light="flagship"]:not(.dark):not(.eye) .bzl-brand .bzl-name{ color:#F8FAFC; }
+html.dark .bzl-brand .bzl-name{ color:#F1F5F9; }
+.bzl-nav{ padding:4px 10px 10px; display:flex; flex-direction:column; gap:2px; overflow-y:auto; min-height:0; }
+/* BugFix D52：1366x768 下 11 个导航项 + 品牌区 + 底栏超出视口高度，
+   .bzl-nav 无滚动则“设置”不可达。导航列表内部滚，品牌区与底栏不动。 */
+.bzl-cap{ font-size:11px; letter-spacing:1.2px; font-weight:600; color:var(--side-muted); padding:12px 10px 5px; }
+.bzl-cap:first-child{ padding-top:4px; }
+.bzl-navitem{
+  position:relative; height:38px; border-radius:9px; border:1px solid transparent; background:transparent;
+  display:flex; align-items:center; gap:10px; padding:0 10px;
+  color:var(--side-text); font-size:13.5px; font-weight:500; font-family:inherit; cursor:pointer; text-align:left;
+}
+.bzl-navitem:hover{ background:var(--side-hover); color:var(--side-active-text); }
+.bzl-navitem .bzl-nic{
+  width:20px; height:20px; flex:none; border-radius:6px; background:transparent;
+  display:inline-flex; align-items:center; justify-content:center;
+  color:var(--side-muted); font-size:13px; font-weight:700;
+}
+.bzl-navitem:hover .bzl-nic{ color:var(--side-active-icon); }
+.bzl-navitem .bzl-nic svg{ width:16px; height:16px; display:block; }
+.bzl-navitem.active{
+  background:var(--side-active-bg); border-color:var(--side-active-border);
+  color:var(--side-active-text); font-weight:600; box-shadow:var(--shadow-sm);
+}
+.bzl-navitem.active::before{
+  content:""; position:absolute; left:-10px; top:7px; width:3px; height:22px;
+  background:var(--side-accent-bar); border-radius:0 3px 3px 0;
+}
+.bzl-navitem.active .bzl-nic{ background:transparent; color:var(--side-active-icon); }
+.bzl-side-foot{
+  margin-top:auto; padding:12px 14px; border-top:1px solid var(--side-foot-border);
+  font-size:11.5px; color:var(--side-foot-text); line-height:1.7;
+}
+.bzl-side-foot i{
+  width:7px; height:7px; border-radius:50%; background:var(--side-dot); display:inline-block;
+  margin-right:6px; box-shadow:0 0 6px rgba(16,185,129,.55);
+}
+
+/* ============ 顶栏三态外观快切胶囊（日间 / 护眼 / 夜间） ============ */
+.bzl-theme-pill{
+  display:inline-flex; align-items:center; gap:2px; padding:3px;
+  background:var(--input-bg); border:1px solid var(--border); border-radius:9px;
+  -webkit-app-region:no-drag; app-region:no-drag; flex:none;
+}
+.bzl-theme-btn{
+  display:inline-flex; align-items:center; gap:4px; height:26px; padding:0 9px;
+  border:0; border-radius:6px; background:transparent; color:var(--muted);
+  font-size:12px; font-weight:500; font-family:inherit; cursor:pointer; white-space:nowrap;
+  -webkit-app-region:no-drag; app-region:no-drag;
+}
+.bzl-theme-btn:hover{ color:var(--text); }
+.bzl-theme-btn.on{
+  background:var(--surface); color:var(--primary); font-weight:600;
+  box-shadow:0 1px 2px rgba(15,23,42,.10);
+}
+.bzl-theme-btn svg{ width:13px; height:13px; flex:none; }
+
+/* ============ 首页 #bzlHome ============ */
+#bzlHome{
+  flex:1; min-width:0; min-height:0; overflow-y:auto;
+  background:var(--canvas);
+}
+#bzlHome[hidden]{ display:none; }
+#bzlDocTpl{
+  flex:1; min-width:0; min-height:0; overflow-y:auto;
+  background:var(--canvas);
+}
+#bzlDocTpl[hidden]{ display:none; }
+#bzlCases, #bzlXiankan, #bzlZijin, #bzlZijinList, #bzlHash, #bzlPhoto, #bzlExtract, #bzlVideo, #bzlCompare, #bzlLaw{
+  flex:1; min-width:0; min-height:0; overflow-y:auto; background:var(--canvas);
+}
+#bzlCases[hidden], #bzlXiankan[hidden], #bzlZijin[hidden], #bzlZijinList[hidden],
+#bzlHash[hidden], #bzlPhoto[hidden], #bzlExtract[hidden], #bzlVideo[hidden], #bzlCompare[hidden], #bzlLaw[hidden]{ display:none; }
+.bzl-case-form[hidden], .bzl-case-list[hidden], .bzl-ev-formwrap[hidden]{ display:none; }
+.bzl-case-modal{ width:min(960px,96vw); max-height:min(680px,88vh); display:flex; flex-direction:column; overflow:hidden; }
+.bzl-case-modal #bzlCaseDetail{ flex:1 1 auto; min-height:0; overflow:auto; }
+.bzl-case-modal .modal-actions{ flex:0 0 auto; }
+.bzl-doc-note{ font-size:13px; color:var(--muted); margin:0 0 12px; line-height:1.6; }
+.bzl-doc-new{
+  margin:0 0 16px; background:var(--surface); border:1px solid var(--border);
+  border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:10px;
+  box-shadow:var(--shadow-sm);
+}
+.bzl-doc-new[hidden]{ display:none; }
+.bzl-doc-new-t{ font-size:15px; font-weight:600; color:var(--primary); }
+.bzl-doc-new-title, .bzl-doc-new-body{
+  background:var(--input-bg); border:1px solid var(--border); border-radius:8px;
+  padding:8px 12px; font-size:14px; color:var(--text); font-family:inherit; width:100%;
+  box-sizing:border-box;
+}
+.bzl-doc-new-body{ resize:vertical; min-height:120px; line-height:1.6; }
+.bzl-doc-new-title:focus, .bzl-doc-new-body:focus{
+  border-color:var(--primary) !important; outline:none; box-shadow:0 0 0 3px var(--bzl-focus-ring); background:var(--input-focus);
+}
+.bzl-doc-new-err{ font-size:13px; color:var(--danger); }
+.bzl-doc-new-err[hidden]{ display:none; }
+.bzl-doc-new-btns{ display:flex; gap:10px; }
+.bzl-tpl-new{ border-style:dashed; }
+.bzl-tpl-del{
+  position:absolute; top:11px; right:11px; font-size:12px; color:var(--danger);
+  padding:2px 8px; border-radius:20px; cursor:pointer;
+}
+.bzl-tpl-del:hover{ background:var(--danger-soft); }
+.bzl-wrap{ max-width:1120px; width:100%; margin:0 auto; padding:20px 28px 24px; display:flex; flex-direction:column; min-height:0; box-sizing:border-box; }
+
+/* 首页顶部工作台区：明蓝澄净/青瓷宣纸/曜石护眼为清爽无海报极简头，深蓝典藏为 78px 午夜蓝概览条 */
+.bzl-banner{
+  position:relative; min-height:64px; flex:none; border-radius:12px; overflow:hidden;
+  background:transparent; box-shadow:none; border:0;
+  display:flex; align-items:center; padding:2px 2px 6px;
+}
+.bzl-banner::before, .bzl-banner::after{ display:none; }
+.bzl-banner .bzl-btxt{ position:relative; z-index:1; }
+.bzl-eyebrow{ font-size:11.5px; letter-spacing:1.4px; color:var(--primary); font-weight:600; margin-bottom:4px; }
+.bzl-banner h1{ font-size:22px; font-weight:700; letter-spacing:.5px; color:var(--text); line-height:1.25; margin:0; }
+.bzl-banner p{ font-size:13px; color:var(--text-sub); margin:5px 0 0; letter-spacing:.2px; }
+.bzl-bacts{ position:relative; z-index:1; margin-left:auto; display:flex; flex-direction:row; gap:10px; align-items:center; }
+.bzl-btn-new{
+  height:36px; padding:0 18px; border-radius:8px; border:1px solid transparent;
+  background:var(--primary); color:#fff; font-size:14px; font-weight:600;
+  display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 8px rgba(22,78,142,.22); cursor:pointer; font-family:inherit;
+}
+.bzl-btn-new:hover{ background:var(--primary-dark); }
+.bzl-btn-ghost{
+  height:36px; padding:0 15px; border-radius:8px; background:var(--surface);
+  border:1px solid var(--border); color:var(--text); font-size:14px; font-weight:500;
+  display:inline-flex; align-items:center; cursor:pointer; font-family:inherit; box-shadow:var(--shadow-sm);
+}
+.bzl-btn-ghost:hover{ border-color:var(--border-strong); background:var(--input-bg); }
+
+/* 方案 C · 深蓝典藏 专属 78px 午夜深蓝紧凑概览条 */
+html[data-bzl-light="flagship"]:not(.dark):not(.eye) .bzl-banner{
+  min-height:78px; padding:14px 24px;
+  background:linear-gradient(115deg,#0E1B30 0%,#16335A 100%);
+  box-shadow:0 8px 22px rgba(14,27,48,.18);
+}
+html[data-bzl-light="flagship"]:not(.dark):not(.eye) .bzl-eyebrow{ color:#E2C374; }
+html[data-bzl-light="flagship"]:not(.dark):not(.eye) .bzl-banner h1{ color:#FFFFFF; }
+html[data-bzl-light="flagship"]:not(.dark):not(.eye) .bzl-banner p{ color:rgba(226,232,240,.80); }
+html[data-bzl-light="flagship"]:not(.dark):not(.eye) .bzl-btn-new{
+  background:#1D5EB0; border-color:rgba(255,255,255,.18); box-shadow:0 3px 10px rgba(0,0,0,.24);
+}
+html[data-bzl-light="flagship"]:not(.dark):not(.eye) .bzl-btn-ghost{
+  background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.28); color:#F8FAFC; box-shadow:none;
+}
+html[data-bzl-light="flagship"]:not(.dark):not(.eye) .bzl-btn-ghost:hover{
+  background:rgba(255,255,255,.15);
+}
+
+.bzl-backup-hint{ display:flex; align-items:center; gap:12px; margin-top:12px; padding:10px 14px; border-radius:10px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--gold); box-shadow:var(--shadow-sm); font-size:13.5px; color:var(--text); }
+.bzl-backup-hint[hidden]{ display:none; }
+.bzl-backup-hint .bzl-backup-txt{ flex:1; min-width:0; }
+.bzl-backup-hint .bzl-backup-x{ flex:none; width:26px; height:26px; border-radius:7px; border:1px solid transparent; background:transparent; color:var(--muted); font-size:16px; line-height:1; cursor:pointer; font-family:inherit; }
+.bzl-backup-hint .bzl-backup-x:hover{ background:var(--input-bg); color:var(--text); }
+.bzl-quick{ display:flex; gap:12px; margin-top:12px; }
+.bzl-qact{
+  flex:1; height:54px; background:var(--surface); border:1px solid var(--border); border-radius:12px;
+  display:flex; align-items:center; gap:11px; padding:0 16px; box-shadow:var(--shadow-sm);
+  cursor:pointer; font-family:inherit; text-align:left; min-width:0;
+}
+.bzl-qact:hover{ border-color:var(--primary); box-shadow:var(--shadow-md); }
+.bzl-qact .bzl-qi{
+  width:32px; height:32px; flex:none; border-radius:8px;
+  background:var(--primary-light); color:var(--primary);
+  display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700;
+}
+.bzl-qact .bzl-qt{ font-size:14px; font-weight:600; color:var(--text); display:block; }
+.bzl-qact .bzl-qs{ font-size:12px; color:var(--muted); margin-top:2px; display:block; }
+.bzl-qact.primary{ background:var(--primary); border-color:transparent; }
+.bzl-qact.primary:hover{ background:var(--primary-dark); }
+.bzl-qact.primary .bzl-qt{ color:#fff; }
+.bzl-qact.primary .bzl-qs{ color:rgba(255,255,255,.78); }
+.bzl-qact.primary .bzl-qi{ background:rgba(255,255,255,.16); color:#fff; }
+.bzl-cols{ display:flex; gap:20px; margin-top:18px; }
+.bzl-col-left{ flex:54; min-width:0; }
+.bzl-col-right{ flex:46; min-width:0; }
+#bzlHome .bzl-wrap{ max-width:1180px; }
+.bzl-h2{
+  font-size:14.5px; font-weight:700; letter-spacing:.5px; margin:0 0 11px;
+  display:flex; align-items:center; gap:8px; color:var(--text);
+}
+.bzl-h2::before{ content:""; width:3.5px; height:15px; background:var(--primary); border-radius:2px; }
+.bzl-h2 .bzl-more{ margin-left:auto; font-size:12px; color:var(--primary); font-weight:500; cursor:pointer; background:none; border:0; font-family:inherit; padding:0; }
+.bzl-record{
+  background:var(--surface); border:1px solid var(--border); border-radius:12px;
+  padding:12px 15px; margin-bottom:9px; display:flex; align-items:center; gap:12px;
+  box-shadow:var(--shadow-sm); cursor:pointer; text-align:left; width:100%; font-family:inherit;
+}
+.bzl-record:hover{ border-color:var(--primary); box-shadow:var(--shadow-md); }
+.bzl-tag{
+  width:40px; height:40px; border-radius:9px; flex:none;
+  background:var(--primary-light); color:var(--primary);
+  display:flex; align-items:center; justify-content:center; font-size:13.5px; font-weight:700;
+}
+.bzl-record .bzl-info{ flex:1; min-width:0; }
+.bzl-record .bzl-title{ font-size:14px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bzl-record .bzl-meta{ font-size:12px; color:var(--muted); margin-top:4px; }
+.bzl-status{ font-size:12px; padding:2px 9px; border-radius:999px; flex:none; font-weight:500; }
+.bzl-status.done{ color:var(--green); background:var(--green-soft); }
+.bzl-status.doing{ color:var(--amber); background:var(--amber-soft); }
+.bzl-chev{ color:var(--muted); font-size:17px; flex:none; }
+.bzl-empty{
+  background:var(--surface); border:1px dashed var(--border); border-radius:12px;
+  padding:24px 18px; text-align:center; color:var(--muted); font-size:13px; line-height:1.8;
+}
+.bzl-tpl-grid{ display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+.bzl-tpl{
+  position:relative; background:var(--surface); border:1px solid var(--border); border-radius:12px;
+  padding:13px 15px; display:flex; flex-direction:column; gap:5px; box-shadow:var(--shadow-sm);
+  cursor:pointer; font-family:inherit; text-align:left;
+}
+.bzl-tpl:hover{ border-color:var(--primary); box-shadow:var(--shadow-md); }
+.bzl-tpl .bzl-ic{
+  width:34px; height:34px; border-radius:9px;
+  background:var(--primary-light); color:var(--primary);
+  display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700;
+}
+.bzl-tpl.hot .bzl-ic{ background:var(--primary); color:#fff; }
+.bzl-tpl .bzl-name{ font-size:14px; font-weight:600; color:var(--text); margin-top:2px; }
+.bzl-tpl .bzl-desc{ font-size:12px; color:var(--muted); line-height:1.5; }
+.bzl-tpl .bzl-go{ font-size:12px; color:var(--primary); font-weight:600; }
+.bzl-tpl.hot{ border-color:var(--primary); box-shadow:var(--shadow-sm); }
+.bzl-tpl.hot .bzl-go::after{ content:"  \2192"; }
+.bzl-tpl .bzl-badge{
+  position:absolute; top:11px; right:11px; font-size:11px; color:var(--primary);
+  background:var(--primary-light); border:1px solid transparent;
+  padding:2px 8px; border-radius:999px; font-weight:600;
+}
+.bzl-foot{
+  margin-top:auto; padding-top:12px; border-top:1px solid var(--border);
+  display:flex; justify-content:space-between; font-size:12px; color:var(--muted);
+}
+
+/* ============ 编辑器工具条 #bzlToolbar ============ */
+#bzlToolbar{
+  flex:none; height:56px; background:var(--surface); border-bottom:1px solid var(--border);
+  display:flex; align-items:center; padding:0 20px; gap:10px;
+  box-shadow:0 2px 8px rgba(20,40,70,.06); z-index:60;
+  overflow-x:auto; scrollbar-width:none;
+}
+#bzlToolbar::-webkit-scrollbar{ display:none; }
+#bzlToolbar > *{ flex:none; }
+#bzlToolbar .bzl-tb-spacer{ flex:1 1 auto; min-width:8px; }
+body.electron #bzlToolbar{ -webkit-app-region:drag; app-region:drag; }
+body.electron #bzlToolbar button, body.electron #bzlToolbar .bzl-tb-title, body.electron #bzlToolbar .bzl-case-sel, body.electron #bzlToolbar .bzl-case-selwrap{ -webkit-app-region:no-drag; app-region:no-drag; }
+/* 第 54 轮 Bug 10：上面那条依赖 body.electron（原软件后设的类）。若该类
+ * 晚到或缺失，工具条按钮会落进 drag 区、点击被窗口拖拽吞掉（第 40 轮
+ * #btnSave 同类毛病）。再补一条不带 body.electron 的兜底，工具条按钮
+ * 永远 no-drag。 */
+#bzlToolbar button, #bzlToolbar .bzl-tb-title, #bzlToolbar .bzl-case-sel, #bzlToolbar .bzl-case-selwrap{ -webkit-app-region:no-drag; app-region:no-drag; }
+.bzl-tb-back, .bzl-archive-back{
+  color:var(--muted); font-size:14px; background:none; border:0; cursor:pointer;
+  font-family:inherit; padding:4px 2px; white-space:nowrap;
+}
+.bzl-tb-back:hover, .bzl-archive-back:hover{ color:var(--primary); }
+.bzl-tb-title{ font-size:15px; font-weight:600; letter-spacing:.5px; margin-right:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:280px; }
+.bzl-tb-sep{ width:1px; height:24px; background:var(--border); margin:0 4px; flex:none; }
+.bzl-tb-spacer{ flex:1; }
+.bzl-tb-saved{ color:var(--muted); font-size:12px; white-space:nowrap; }
+/* 第 52 轮 Bug 4：编辑器标签页（#bzlEditorTabs，标签本身复用对照
+ * 标签页的 .side-tab 样式）。#bzlToolbar 是 overflow-x:auto，
+ * “+”的下拉菜单用 position:fixed 定位才不被裁掉。 */
+#bzlToolbar > #bzlEditorTabs{ flex:0 1 auto; min-width:0; overflow:hidden; display:flex; align-items:center; gap:2px; }
+#bzlEditorTabs .side-tab{ cursor:pointer; }
+.bzl-ed-tab-addwrap{ position:relative; flex:none; }
+.bzl-ed-tab-add{
+  width:32px; height:32px; padding:0; display:inline-flex; align-items:center; justify-content:center;
+  border:1px dashed var(--border); border-radius:8px; background:transparent; color:var(--muted);
+  font-size:18px; line-height:1; cursor:pointer;
+}
+.bzl-ed-tab-add:hover{ color:var(--primary); border-color:var(--primary); background:var(--k-row-hov); }
+.bzl-ed-tab-menu{
+  position:fixed; z-index:500; min-width:168px; padding:4px;
+  background:var(--surface); border:1px solid var(--border); border-radius:8px;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.bzl-ed-tab-menu button{
+  display:block; width:100%; text-align:left; padding:8px 10px; border:0; background:transparent;
+  font:inherit; font-size:14px; color:var(--k-ink-1); border-radius:6px; cursor:pointer; white-space:nowrap;
+}
+.bzl-ed-tab-menu button:hover{ background:var(--k-row-hov); }
+/* 第 62 轮：菜单须 no-drag——它从工具条垂下，落进两行拖拽区
+ * （#bzlToolbar 56px + .topbar 48px = 连续 104px 拖拽区）；
+ * 第一项（新建询问笔录）整个落在拖拽区里，真鼠标悬停无小手、
+ * 单击被窗口拖拽吞掉、双击切换最大化；第二项大半在拖拽区外所以
+ * 能用。CDP 合成鼠标事件绕过拖拽区，所以 v57/v59/v61 的活测全过、
+ * 真机全败。修法：菜单容器及菜单项退出拖拽区（R40 #btnSave 同类）。 */
+.bzl-ed-tab-menu, .bzl-ed-tab-menu button{
+  -webkit-app-region:no-drag; app-region:no-drag;
+}
+/* 第 54 轮 Bug 8：编辑器选区。原软件注入的规则是
+ * #fBody.jj-qa-hl::selection{ background:#1677ff; color:#fff; }（实心蓝
+ * 底白字），把问红答蓝全盖掉。正文是透明字＋#jjQaHl 覆盖层渲染红蓝字，
+ * 所以选区文字必须透明（让覆盖层的红蓝字透出来），底只上浅蓝洗色。
+ * 选择器比原规则多一个 body（(1,1,2)>(1,1,1)），不依赖样式表顺序。 */
+body #fBody.jj-qa-hl::selection{ background:rgba(22,119,255,.28); color:transparent; }
+html.dark body #fBody.jj-qa-hl::selection{ background:rgba(22,119,255,.38); color:transparent; }
+/* 第 54 轮 Bug 3 兜底：#btnDrafts（工具条「新建笔录」）已从 main.html
+ * 删掉；原软件重渲染顶栏时可能把它造回来，CSS 再藏一层，永不出现。 */
+#btnDrafts{ display:none !important; }
+/* v21: #btnSave 不再被 .btn-ic 的 32px 定宽压住（文字“保存”溢出、图标被压成 0×16）；
+   width:auto 按内容撑开；工具条间距 10px→8px，给变宽后的保存按钮留出余量。 */
+#bzlToolbar{ gap:8px; }
+#bzlToolbar #btnSave{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  width:auto; height:34px; min-height:34px; padding:0 15px; border-radius:8px;
+  border:1px solid var(--border); background:var(--surface); color:var(--text);
+  font-size:13.5px; box-shadow:var(--shadow-sm); cursor:pointer; white-space:nowrap;
+}
+/* v21: #btnPrint 随 buildToolbar 移入 #bzlToolbar 后，app.css 的
+   .topbar #btnPrint svg 规则不再命中，图标无尺寸而显示为 0×0；与 #btnSave 共用 16px 规则补上。 */
+#bzlToolbar #btnSave svg, #bzlToolbar #btnPrint svg{ width:16px; height:16px; flex:none; }
+/* v33: 窗口按钮固定在顶栏右端；窄窗口下工具条横向滚动时仍贴在右缘可见。 */
+#bzlToolbar .win-ctl{ margin-left:0; position:sticky; right:0; background:var(--surface); z-index:1; }
+#bzlToolbar #btnStart, #bzlToolbar #btnPrint{ min-height:34px; }
+
+/* ============ 第 36 轮：首页/文书模板/存档页顶栏 .bzl-viewbar ============
+   与编辑器 #bzlToolbar 同款（56px、同一背景边框）：窗口按钮跟随当前
+   视图落在这里；顶栏本身是拖拽区（按钮、标题除外）。在滚动容器里用
+   sticky 钉在顶部（#bzlHome/#bzlDocTpl 是 overflow-y:auto），窗口按钮
+   滚动后仍可见；#bzlArchive 是 flex 列，in-flow 即在顶部。
+   首页横幅也设为拖拽区（按钮除外），顶部可拖面积更大。 */
+.bzl-viewbar{
+  position:sticky; top:0;
+  flex:none; height:56px; background:var(--surface); border-bottom:1px solid var(--border);
+  display:flex; align-items:center; padding:0 20px; gap:10px;
+  box-shadow:0 2px 8px rgba(20,40,70,.06); z-index:60;
+}
+.bzl-viewbar > *{ flex:none; }
+.bzl-viewbar .bzl-tb-spacer{ flex:1 1 auto; min-width:8px; }
+body.electron .bzl-viewbar{ -webkit-app-region:drag; app-region:drag; }
+body.electron .bzl-viewbar button, body.electron .bzl-viewbar .bzl-tb-title{ -webkit-app-region:no-drag; app-region:no-drag; }
+.bzl-viewbar .win-ctl{ margin-left:0; }
+body.electron .bzl-banner{ -webkit-app-region:drag; app-region:drag; }
+body.electron .bzl-banner button{ -webkit-app-region:no-drag; app-region:no-drag; }
+
+/* ============ 第 34 轮：开始/保存/打印/导出移到第二行（.topbar） ============
+   五个按钮现为 .topbar 的子元素，紧跟 .tb-left（“询问笔录 >”面包屑）、
+   在弹性空白 .spacer 之前。按钮外观与第一行一致（34px 高、8px 圆角）；
+   #btnSave 在 .topbar 里仍按内容撑开（原 .btn-ic 的 32px 定宽会把
+   “保存”文字挤出去，沿用 v21 在 #bzlToolbar 里的做法）；app.css 的
+   .topbar #btnPrint{ margin-left:-2px } 会把打印按钮拉回 2px 盖住前一
+   个按钮，用带 id 的规则把它压回 8px 间距。 */
+.topbar .bzl-tb2-btn{ height:34px; min-height:34px; border-radius:8px; white-space:nowrap; width:auto; }
+.topbar .bzl-tb2-btn + .bzl-tb2-btn{ margin-left:8px; }
+.topbar #btnPrint.bzl-tb2-btn{ margin-left:8px; }
+/* 第 42 轮 item 2：另存为与保存同一套外观（见下 v41 注释）。 */
+.topbar #btnSave, .topbar #btnSaveAs{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  width:auto; height:34px; min-height:34px; padding:0 10px; border-radius:8px;
+  border:1px solid transparent; background:transparent; color:var(--ctl-fg);
+  font-size:14px; box-shadow:none; cursor:pointer; white-space:nowrap;
+}
+/* v41: 与右边打印（.topbar #btnPrint：透明底、透明边框、无阴影）保持一致。
+   旧规则是 #E0E5EC 边框 + 白底 + 阴影（用户说的“外轮廓”）；.btn-ic 的
+   ::before 悬停底色盖在无 z-index 的 span 上（svg 有 z-index:1 才没被盖），
+   悬停时“保存”二字被盖住看不见。禁掉 ::before，hover/active 走与打印
+   同一套 ctl 变量；只改第二行里的 #btnSave，别处 btn-ic 不动。 */
+.topbar #btnSave::before, .topbar #btnSaveAs::before{ display:none; }
+.topbar #btnSave:hover, .topbar #btnSaveAs:hover{ background:var(--ctl-bg-hov); color:var(--ctl-fg-hov); border-color:transparent; }
+.topbar #btnSave:active, .topbar #btnSaveAs:active{ background:var(--ctl-bg-act); color:var(--ctl-fg-hov); border-color:transparent; }
+/* R73：顶栏“打开存档”与保存/打印同一套外观（透明底、透明边框、无阴影，
+   hover/active 走 ctl 变量）。按钮 class 仍是 btn bzl-tb2-btn：.btn 自带
+   var(--k-fill) 底色导致它在邻居里发灰；bzl-tb2-btn 必须保留，
+   app.css:1407 的 no-drag 排除靠它（按钮落在 48px 拖拽区里）。 */
+.topbar #btnArchiveOpen{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  width:auto; height:34px; min-height:34px; padding:0 10px; border-radius:8px;
+  border:1px solid transparent; background:transparent; color:var(--ctl-fg);
+  font-size:14px; box-shadow:none; cursor:pointer; white-space:nowrap;
+}
+.topbar #btnArchiveOpen:hover{ background:var(--ctl-bg-hov); color:var(--ctl-fg-hov); border-color:transparent; }
+.topbar #btnArchiveOpen:active{ background:var(--ctl-bg-act); color:var(--ctl-fg-hov); border-color:transparent; }
+/* D109: Phase B 两个按钮（#btnClue“提取线索”、#btnRelgraph“本案人员”）是
+   btn-ic（32px 定宽）+ bzl-tb2-btn，图标＋4 字文字被 32px 盒子裁出、文字左右
+   各溢出 12px 盖住相邻按钮（1366 下两 span 重叠 160px²）。与 #btnSave /
+   #btnArchiveOpen 同一套：按内容撑开、padding/gap 与邻居一致；::before
+   悬停底色会盖住无 z-index 的 span 文字（v41 同款问题），禁掉、hover/active
+   走按钮本身的 ctl 变量；图标 16px 与邻居一致。 */
+.topbar #btnClue, .topbar #btnRelgraph{ padding-left:10px; padding-right:10px; gap:6px; }
+.topbar #btnClue::before, .topbar #btnRelgraph::before{ display:none; }
+.topbar #btnClue:hover, .topbar #btnRelgraph:hover{ background:var(--ctl-bg-hov); color:var(--ctl-fg-hov); border-color:transparent; }
+.topbar #btnClue:active, .topbar #btnRelgraph:active{ background:var(--ctl-bg-act); color:var(--ctl-fg-hov); border-color:transparent; }
+.topbar #btnSave svg, .topbar #btnSaveAs svg, .topbar #btnPrint svg, .topbar #btnClue svg, .topbar #btnRelgraph svg{ width:16px; height:16px; flex:none; }
+.topbar #btnPrint{ min-height:34px; }
+/* v34: 存档（辅助窗口）打开时第二行同样收紧（与 v22 第一行的收紧平行）：
+   间距 8→4px、按钮内边距 15→8px；“文件”按钮只留图标。 */
+body.side-open .topbar .bzl-tb2-btn + .bzl-tb2-btn,
+#appShell:has(#sidePane:not([hidden])) .topbar .bzl-tb2-btn + .bzl-tb2-btn{ margin-left:4px; }
+body.side-open .topbar #btnPrint.bzl-tb2-btn,
+#appShell:has(#sidePane:not([hidden])) .topbar #btnPrint.bzl-tb2-btn{ margin-left:4px; }
+body.side-open .topbar .bzl-tb2-btn,
+body.side-open .topbar #btnSave,
+body.side-open .topbar #btnClue,
+body.side-open .topbar #btnRelgraph,
+#appShell:has(#sidePane:not([hidden])) .topbar .bzl-tb2-btn,
+#appShell:has(#sidePane:not([hidden])) .topbar #btnSave,
+#appShell:has(#sidePane:not([hidden])) .topbar #btnClue,
+#appShell:has(#sidePane:not([hidden])) .topbar #btnRelgraph{ padding-left:8px; padding-right:8px; }
+/* v34 fix: 面板打开时第二行内容宽（面包屑 96＋五按钮约 326＋文件 50＋锁/设置 40＋间距）
+   已接近主栏可用宽，flex 收缩会把面包屑压成 56px、开始压成 34px（文字被裁）。
+   面板打开时禁止收缩、隐藏弹性空白 spacer（与 v22 第一行的做法平行），
+   实测 1280 面板打开时内容约 536px＜主栏 588px，无裁切、无重叠。 */
+body.side-open .topbar .tb-left,
+body.side-open .topbar .bzl-tb2-btn,
+body.side-open .topbar #btnSave,
+body.side-open .topbar #filePick,
+body.side-open .topbar #btnLock,
+body.side-open .topbar #btnSettings,
+#appShell:has(#sidePane:not([hidden])) .topbar .tb-left,
+#appShell:has(#sidePane:not([hidden])) .topbar .bzl-tb2-btn,
+#appShell:has(#sidePane:not([hidden])) .topbar #btnSave,
+#appShell:has(#sidePane:not([hidden])) .topbar #filePick,
+#appShell:has(#sidePane:not([hidden])) .topbar #btnLock,
+#appShell:has(#sidePane:not([hidden])) .topbar #btnSettings{ flex:none; }
+body.side-open .topbar .spacer,
+#appShell:has(#sidePane:not([hidden])) .topbar .spacer{ display:none; }
+body.side-open .topbar #fileBtn > span:first-of-type,
+#appShell:has(#sidePane:not([hidden])) .topbar #fileBtn > span:first-of-type{ display:none; }
+/* v34: 窄窗口收紧（媒体查询按窗口宽；.topbar 在 192px 侧栏右侧）：
+   ≤1100px 间距 4px、内边距 10px；≤1000px 内边距 8px、“文件”只留图标；
+   ≤900px 内边距 6px。实测 1280/1100/1000/900 均无重叠。 */
+@media (max-width:1100px){
+  .topbar .bzl-tb2-btn + .bzl-tb2-btn, .topbar #btnPrint.bzl-tb2-btn{ margin-left:4px; }
+  .topbar .bzl-tb2-btn, .topbar #btnSave, .topbar #btnClue, .topbar #btnRelgraph{ padding-left:10px; padding-right:10px; }
+}
+@media (max-width:1000px){
+  .topbar .bzl-tb2-btn, .topbar #btnSave, .topbar #btnClue, .topbar #btnRelgraph{ padding-left:8px; padding-right:8px; }
+  .topbar #fileBtn > span:first-of-type{ display:none; }
+}
+@media (max-width:900px){
+  .topbar .bzl-tb2-btn, .topbar #btnSave, .topbar #btnClue, .topbar #btnRelgraph{ padding-left:6px; padding-right:6px; }
+}
+
+/* v21: 存档（辅助窗口）打开时，提纲栏（guide 模式的左侧栏）整个隐藏，
+   不再被压成 24px 窄条。body.side-open 是辅助窗口打开时的 body 状态（app.css 已在用）；
+   :has() 以 #sidePane 的 hidden 属性为准，双保险。
+   第 54 轮 Bug 2：原来这里还给 .side-pane 加 margin-top:56px，把辅助栏顶栏
+   压到编辑器工具条下方——那是 v21 时侧栏还是覆盖式布局的做法；现在侧栏是
+   flex 兄弟列（与编辑器列左右并排，x 不重叠），根本盖不住 #bzlToolbar 里的
+   「载入文书模板」。56px 的下移让辅助栏标签栏比编辑器标签栏低 56px（用户
+   2026-11-26 23:30 截图），改为 0，两个标签栏同一水平线；body 内容顶由
+   __bzlSyncSidePaneBodyTop 补 56px，仍对纸顶（见 lib/bzl-home.js）。 */
+body.side-open .side-pane,
+#appShell:has(#sidePane:not([hidden])) .side-pane{ margin-top:0; }
+/* 第 54 轮 Bug 4：删掉 v21 藏提纲栏的规则——点「开始」后左侧进 guide
+ * 模式（提纲列表）时，辅助面板开着也会把整栏 display:none 藏掉，模板
+ * 入口直接没了。v21 当时怕提纲栏被压成窄条；现布局是 flex 左右并排，
+ * 提纲栏宽度不受辅助面板影响，实测 guide 栏宽约 340px，不会被压。 */
+/* v22（活测实测 1280 宽、存档打开时主栏 584px）：不再隐藏导出按钮。
+   v21 藏导出按钮是权宜之计；实测工具条可用内容宽 546px，两个导出按钮
+   （97＋88px）加间距共需 201px，用四处收紧凑出约 216px，全部按钮保留
+   全标签、不用横向滚动：① 间距 8→4px（约 52px）；② 隐藏弹性空白
+   spacer（22px）；③ 隐藏标题（62px＋间距；当前类型顶栏的类型选择器
+   里已有，不丢信息）；④ 按钮左右内边距 14/15→8px（约 72px）。
+   存档关闭后全部恢复。 */
+body.side-open #bzlToolbar,
+#appShell:has(#sidePane:not([hidden])) #bzlToolbar{ gap:4px; }
+body.side-open #bzlToolbar .bzl-tb-spacer,
+#appShell:has(#sidePane:not([hidden])) #bzlToolbar .bzl-tb-spacer{ display:none; }
+body.side-open #bzlToolbar .bzl-tb-title,
+#appShell:has(#sidePane:not([hidden])) #bzlToolbar .bzl-tb-title{ display:none; }
+body.side-open #bzlToolbar .btn,
+body.side-open #bzlToolbar #btnSave,
+#appShell:has(#sidePane:not([hidden])) #bzlToolbar .btn,
+#appShell:has(#sidePane:not([hidden])) #bzlToolbar #btnSave{ padding-left:8px; padding-right:8px; }
+/* v21-fix 续（v22 保留）：存档打开时隐藏尾部“已自动保存”状态文字。 */
+body.side-open #bzlToolbar #bzlSaved,
+#appShell:has(#sidePane:not([hidden])) #bzlToolbar #bzlSaved{ display:none; }
+/* v47：辅助窗口打开时弹性空白 spacer 被隐藏（v22 省空间），窗口按钮
+   没了 spacer 的推力会塌到左边、紧跟“返回”（用户 2026-11-25 截图）；
+   给 #winCtl 加 margin-left:auto，让它在面板打开时仍贴在工具条右端。
+   平时（spacer 在）不受影响——auto margin 只在 spacer 隐藏时才吃掉空余；
+   与 #bzlToolbar .win-ctl 的 position:sticky; right:0 不冲突（窄窗横向
+   滚动时仍贴右缘可见）。 */
+body.side-open #bzlToolbar .win-ctl,
+#appShell:has(#sidePane:not([hidden])) #bzlToolbar .win-ctl{ margin-left:auto; }
+/* 第 55 轮（问题 4）：v47 只修了第二行（#bzlToolbar）的窗口按钮，顶栏
+   第一行的打印/保存按钮（#btnSave 起的那一组）同样没了 spacer 的推力，
+   辅助页一开就塌到左边、紧跟“开始”，右边空出一大截（用户 2026-11-27
+   截图）。同款修法：面板打开时给该组第一个按钮 #btnSave 加
+   margin-left:auto，把保存/另存为/打印/文件/锁定/设置整组推回右端。
+   面板关闭时 spacer 在，这条规则不生效（选择器只匹配 side-open）。 */
+body.side-open .topbar #btnSave,
+#appShell:has(#sidePane:not([hidden])) .topbar #btnSave{ margin-left:auto; }
+
+/* 顶栏：隐藏品牌 / 更新徽章（v21 起锁定与辅助窗口按钮恢复显示，见下条） */
+#appShell .topbar .brand,
+#appShell .topbar #btnUpdateBadge{ display:none !important; }
+/* v21（用户决定）：锁定（#btnLock）与辅助窗口（#btnSidePane）恢复在顶栏显示；
+   尺寸沿用 app.css 已有规则（按钮 32px、图标 18×18），此处只解除 v4 的隐藏并钉住图标尺寸。
+   注意：body.side-open 时 #btnSidePane 仍由 app.css 隐藏（面板已打开，无需再点）。 */
+#appShell .topbar #btnLock svg, #appShell .topbar #btnSidePane svg{ width:18px; height:18px; flex:none; }
+#appShell .topbar{
+  background:var(--surface); border-bottom:1px solid var(--border);
+  padding-top:6px; padding-bottom:6px;
+}
+/* R96-fix(#4): 锁屏态下第二行工具栏不含窗控按钮，压低层级并隐藏，防止穿透锁屏遮罩暴露「保存/提取线索/本案人员/打开存档」。 */
+body.locked #appShell .topbar{
+  z-index:auto !important; background:transparent !important; border-bottom-color:transparent !important;
+  visibility:hidden !important; pointer-events:none !important;
+}
+
+/* ============ 主内容区（v30：编辑器铺满窗口，不再定宽居中） ============ */
+#appMainCol > .main{ width:100%; max-width:none; margin-left:auto; margin-right:auto; }
+#appMainCol{ background:var(--canvas); }
+
+/* ============ 按钮 / 输入框 ============ */
+.btn{ border-radius:8px !important; }
+.btn.primary{
+  background:var(--primary) !important; border-color:transparent !important;
+  color:#fff !important; font-weight:600;
+  box-shadow:0 2px 8px rgba(22,78,142,.24);
+}
+.btn.primary:hover{ background:var(--primary-dark) !important; }
+.panel-form input[type="text"], .panel-form input[type="number"], .panel-form input:not([type]),
+.panel-form select, .panel-form textarea{
+  background:var(--input-bg); border:1px solid var(--border); border-radius:8px;
+  min-height:34px; padding:6px 12px; font-size:14px; color:var(--text);
+}
+/* R85 D2：开始/结束/到达/离开时间输入框 134px 列宽下只显示 15 字（末位被截）。 */
+#fStartD,#fEndD,#fArrive,#fLeave{padding-left:6px;padding-right:6px;font-size:13px;}
+.panel-form input:focus, .panel-form select:focus, .panel-form textarea:focus{
+  border-color:var(--primary) !important; outline:none;
+  box-shadow:0 0 0 3px var(--bzl-focus-ring); background:var(--input-focus);
+}
+.panel-form .jj-dd-trig:not(.dd-disabled){
+  background:var(--input-bg); border:1px solid var(--border); border-radius:8px;
+}
+.panel-form .csel-btn,
+#maskDrafts .draft-tools .csel-btn{
+  background:var(--input-bg); border:1px solid var(--border); border-radius:8px; color:var(--text);
+}
+.panel-form .csel-btn:hover,
+#maskDrafts .draft-tools .csel-btn:hover{
+  background:var(--input-bg); border-color:var(--border-strong);
+}
+.panel-form .csel.open .csel-btn, .panel-form .csel.focus .csel-btn,
+.panel-form .csel-btn:focus,
+#maskDrafts .draft-tools .csel.open .csel-btn,
+#maskDrafts .draft-tools .csel.focus .csel-btn,
+#maskDrafts .draft-tools .csel-btn:focus{
+  border-color:var(--primary) !important; outline:none;
+  box-shadow:0 0 0 3px var(--bzl-focus-ring); background:var(--input-focus);
+}
+.panel-form select{
+  appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239AA3B0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 10px center; padding-right:28px;
+}
+
+/* ============ 表单：340px 卡片 + 分区 ============ */
+:root{ --panel-w:340px; --panel-w-saved:340px; }
+#appShell .panel-form{
+  background:var(--surface); border:1px solid var(--border); border-radius:14px;
+  padding:14px 18px 8px; box-shadow:0 2px 12px rgba(20,40,70,.06);
+}
+/* v30：左栏定死——分栏拖柄隐藏（双击收起随之停用），宽度钉死 340px。
+ * 原软件的分栏拖拽本就改不动宽度（--panel-w 与 --panel-w-saved 在 v4
+ * 已脱钩）；用户实际看到的“框被拖走”是分区标题发起的 pane-drag，
+ * 拦截见 bzl-home.js lockFormPanel()；此处再把拖动跟随的 transform 钉住。 */
+#appShell #splitHandle{ display:none !important; }
+body:not(.lf-off) #appShell .panel-form{
+  width:340px !important; min-width:340px !important; max-width:340px !important;
+}
+#appShell .panel-form.pane-drag-source{ transform:none !important; }
+#appShell .panel-form .sec, #bzlExForm .sec{
+  padding:10px 12px 8px; border-top:1px solid var(--border);
+}
+#appShell .panel-form .sec:first-child{ border-top:none; padding-top:2px; }
+#appShell .panel-form .sec-title, #bzlExForm .sec-title{
+  font-size:14.5px; font-weight:700; letter-spacing:.3px; color:var(--primary);
+  margin:0 0 8px; cursor:pointer;
+}
+#appShell .panel-form .sec-title::before, #bzlExForm .sec-title::before{
+  content:""; width:3px; height:14px; flex:none;
+  background:var(--primary); border-radius:2px;
+}
+/* R74：提取笔录的组标题不折叠——去折叠箭头、去手形光标。 */
+#bzlExForm .sec-title{ cursor:default; }
+#bzlExForm .sec-title::after{ display:none; }
+#appShell .panel-form .sec-title .sec-ic{ display:none; }
+#appShell .panel-form .sec-title::after{
+  content:"\25BE"; margin-left:auto; color:#9AA3B0; font-size:12px; flex:none;
+  transition:transform .15s ease;
+}
+#appShell .panel-form .sec-title.with-btn::after{ margin-left:8px; }
+#appShell .panel-form .sec.closed > *:not(.sec-title){ display:none !important; }
+#appShell .panel-form .sec.closed .sec-title{ margin-bottom:0; }
+#appShell .panel-form .sec.closed .sec-title::after{ transform:rotate(-90deg); }
+
+/* 第 53 轮 Bug C：纸张默认铺满编辑区，不再模拟居中 A4（取消 860px
+ * 上限与居中、圆角、浮起阴影；paper-area 取消灰底留白 padding）。
+ * 仅改屏幕显示；打印走 #printArea @media print（.paper 在打印时
+ * display:none），纸张格式、字号、页边距不受影响。横线是纸面书写
+ * 辅助线，保留。52 轮 Bug 11 的 bzl-maximized 特例已无必要，随默认
+ * 一起铺满，故删除。 */
+#appShell .paper-area{ background:var(--bzl-paper-outer); padding:0; }
+#appShell .paper-area > .paper{
+  max-width:none; margin:0;
+  border-radius:0;
+  box-shadow:none;
+  background-color:var(--bzl-paper-bg);
+}
+/* 第 52 轮 Bug 12：编辑器态隐藏左侧导航栏（#bzlSidebar），表单+
+ * 问答区铺满整个窗口（bzl-editor-full 由 showEditor/
+ * showHome/showDocTplPage/showArchivePage 切换）。 */
+#appShell.bzl-editor-full #bzlSidebar{ display:none; }
+/* 问红答蓝保留：不改颜色 */
+
+/* ============ 存档面板 #sideDraftsView（archive-v4） ============ */
+#sideDraftsView{ background:var(--bg); }
+#sideDraftsView .side-drafts-head{
+  background:var(--surface); border-bottom:1px solid var(--border); padding:8px 12px;
+}
+#sideDraftsView .sd-tab{
+  border-radius:20px; padding:0 14px; height:30px; font-size:13px;
+  border:1px solid transparent; background:transparent;
+}
+#sideDraftsView .sd-tab:hover{ background:var(--input-bg); }
+#sideDraftsView .sd-tab.on{
+  background:var(--primary); color:#fff; font-weight:600;
+  box-shadow:0 2px 8px rgba(22,78,142,.24);
+}
+#sideDraftsView .side-drafts-search{
+  background:var(--input-bg); border:1px solid var(--border); border-radius:8px; height:32px; color:var(--text);
+}
+#sideDraftsView .side-drafts-search:focus{
+  border-color:var(--primary); outline:none; box-shadow:0 0 0 3px var(--bzl-focus-ring); background:var(--input-focus);
+}
+#sideDraftsView .side-drafts-list{ padding:10px 12px 12px; }
+#sideDraftsView .side-drafts-list .draft-item{
+  background:var(--surface); border:1px solid var(--border); border-radius:12px;
+  padding:12px 14px; margin-bottom:8px; box-shadow:var(--shadow-sm);
+}
+#sideDraftsView .side-drafts-list .draft-item:hover{ box-shadow:var(--shadow-md); }
+#sideDraftsView .side-drafts-list .draft-item:not([data-sd-inline])::after{ display:none; }
+#sideDraftsView .sd-group-h{ border-radius:10px; }
+#sideDraftsView .sd-group-name{ font-weight:600; }
+#sideDraftsView .draft-item .nm{ font-weight:600; font-size:14px; }
+#sideDraftsView .draft-item .dt{ color:var(--muted); font-size:12px; }
+#sideDraftsView .sd-row-acts .btn, #sideDraftsView .sd-acts .btn{ border-radius:8px; }
+#sideDraftsView .draft-item .bzl-status{ font-size:12px; padding:3px 10px; border-radius:20px; flex:none; }
+#sideDraftsView .draft-item .bzl-status.done{ color:var(--green); background:var(--green-soft); }
+#sideDraftsView .draft-item .bzl-status.doing{ color:var(--amber); background:var(--amber-soft); }
+/* 存档弹窗同款行样式（只改视觉，不动结构与逻辑） */
+#maskDrafts .draft-list .draft-item{
+  background:var(--surface); border:1px solid var(--border); border-radius:12px;
+  padding:12px 14px; margin-bottom:8px; box-shadow:var(--shadow-sm);
+}
+#maskDrafts .draft-list .draft-item:hover{ box-shadow:var(--shadow-md); }
+#maskDrafts .draft-tools input, #maskDrafts .draft-tools select{
+  background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:32px; color:var(--text);
+}
+#maskDrafts .draft-tools input:focus, #maskDrafts .draft-tools select:focus{
+  border-color:var(--primary); outline:none; box-shadow:0 0 0 3px var(--bzl-focus-ring); background:var(--input-focus);
+}
+#draftTrashNote{
+  background:var(--bzl-warn-bg); border:1px solid var(--bzl-warn-bd); color:var(--bzl-warn-fg);
+  border-radius:8px; padding:8px 12px;
+}
+
+/* ============ 存档内嵌页 #bzlArchive（v32） ============ */
+#bzlArchive{
+  flex:1; min-width:0; min-height:0; overflow-y:auto;
+  display:flex; flex-direction:column;
+  background:var(--canvas);
+}
+/* BugFix D63：原 overflow:hidden + 子区可压缩——草稿多时视图被压到 0 高、
+   内列表只剩 22px、专区伸出视口 270px 且全页无滚动，截断行按钮不可达。
+   页改为可滚，两子区 flex:none 按内容定高，单滚动容器直达所有行。 */
+#bzlArchive > #sideDraftsView{ flex:none; }
+#bzlArchiveBzl{ flex:none; }
+#bzlArchive[hidden]{ display:none; }
+.bzl-archive-head{
+  flex:none; display:flex; align-items:center; gap:12px;
+  padding:14px 20px 10px;
+}
+.bzl-archive-title{
+  font-size:15px; font-weight:600; letter-spacing:1px; color:var(--text);
+  display:flex; align-items:center; gap:9px;
+}
+.bzl-archive-title::before{
+  content:""; width:4px; height:17px; flex:none;
+  background:linear-gradient(180deg,#2E7CD6,#144A87); border-radius:2px;
+}
+/* v32：综合材料表单“操作”区两按钮分开——原来 0 间距贴在一起。 */
+#docTplLoad + #docTplExport{ margin-left:24px; }
+
+/* ============ 规范化护眼模式（方案 B · 青瓷宣纸）& 夜间模式（方案 D · 曜石护眼） ============
+   严格互斥原则：JS 与主进程保证 html.dark 与 html.eye 绝不同时存在；
+   CSS 层额外以 html.eye:not(.dark) 隔离护眼规则，确保即便历史旧配置残留双类，夜间模式也干净胜出不串色。 */
+html.eye:not(.dark){
+  color-scheme:light;
+  --primary:#1E3A5F; --primary-dark:#162C49; --primary-bright:#2B5082; --primary-light:#EAEFF4;
+  --gold:#B83B2E; --gold-soft:rgba(184,59,46,.12);
+  --bg:#F5F2EB; --canvas:#F7F4EE; --surface:#FDFCF9; --border:#E5DFD2; --border-strong:#D5CEBE;
+  --text:#22201C; --text-sub:#5D574D; --muted:#867E70; --input-bg:#F4F0E7; --input-focus:#FDFCF9;
+  --ask:#B83B2E; --ans:#1E3A5F; --green:#246B43; --green-soft:#E6F2E9; --amber:#9A5B13; --amber-soft:#F7ECD9;
+  --danger:#B83B2E; --danger-soft:#F6E8E5;
+  --shadow-sm:0 1px 3px rgba(60,48,30,.05); --shadow-md:0 6px 18px rgba(60,48,30,.08);
+  /* 侧栏：温润浅米纸 + 朱砂微点缀 */
+  --side-bg:#EFECE3; --side-border:#E2DDD0;
+  --side-text:#4A463E; --side-muted:#8B8477; --side-hover:rgba(30,58,95,.06);
+  --side-active-bg:#FAF8F3; --side-active-text:#1E3A5F; --side-active-border:#D5CEBE;
+  --side-active-icon:#B83B2E; --side-accent-bar:#B83B2E;
+  --side-logo-bg:#1E3A5F; --side-logo-fg:#FAF8F3;
+  --side-foot-border:#E2DDD0; --side-foot-text:#746D60; --side-dot:#2F855A;
+  /* 业务模块语义色（宣纸柔和对比） */
+  --bzl-warn-bg:#FBF2DE; --bzl-warn-bd:#DFC280; --bzl-warn-fg:#6E4710;
+  --bzl-ok-bg:#E8F4EB; --bzl-ok-bd:#9ED3AE; --bzl-ok-fg:#1F6A3F;
+  --bzl-bad-bg:#F9EAE7; --bzl-bad-bd:#E4AAA3; --bzl-bad-fg:#9F2D21;
+  --bzl-node-in-bg:#E2F2E6; --bzl-node-in-bd:#96CDA4; --bzl-node-in-fg:#1F6A3F;
+  --bzl-node-out-bg:#F8E5E2; --bzl-node-out-bd:#E0A49C; --bzl-node-out-fg:#9F2D21;
+  --bzl-node-ctr-bg:#1E3A5F; --bzl-node-ctr-bd:#162C49;
+  --bzl-mm-bg:#FDFCF9; --bzl-mm-bd:#D5CEBE; --bzl-mm-group-bg:#E6ECF3; --bzl-mm-group-bd:#AEBFD4;
+  --bzl-mm-cat-bg:#F7EEDB; --bzl-mm-cat-bd:#DFC48D; --bzl-mm-empty-bg:#F4F0E7; --bzl-mm-empty-bd:#E0D9CA;
+  --bzl-mm-edge:#9C9383;
+  --bzl-rg-bg:#FDFCF9; --bzl-rg-muted-bg:#F4F0E7; --bzl-rg-stroke:#8B8477; --bzl-rg-lbl-halo:#F7F4EE;
+  --bzl-paper-outer:#EAE4D8; --bzl-paper-bg:#F6F2E9; --bzl-paper-ink:#22201C; --bzl-paper-line:rgba(116,102,78,.28);
+  --bzl-focus-ring:rgba(30,58,95,.16);
+  /* 同步覆盖 app.css 底层 --k-* 变量（彻底消除旧毒绿 #C7EDCC / #E9F1E7） */
+  --k-canvas:#F7F4EE; --k-bar:#FAF8F3; --k-surface:#FDFCF9;
+  --k-fill:#EFEAE0; --k-fill-hov:#E6E0D3; --k-fill-act:#DDD5C5;
+  --k-ink-1:#22201C; --k-ink-2:#5D574D; --k-ink-3:#867E70; --k-ink-4:#A8A091;
+  --k-line:#E5DFD2; --k-line-2:#D5CEBE; --k-line-paper:#E5DFD2; --k-line-ctl:#D5CEBE;
+  --k-row-hov:rgba(30,58,95,.05);
+  --k-accent:#1E3A5F; --k-accent-hov:#162C49; --k-accent-act:#102138;
+  --k-accent-soft:rgba(30,58,95,.10); --k-accent-ring:rgba(30,58,95,.18);
+  --k-tb-eye-bg:#F4EAE6; --k-tb-eye-fg:#B83B2E;
+}
+html.eye:not(.dark) .bzl-banner h1,
+html.eye:not(.dark) .bzl-h2,
+html.eye:not(.dark) .panel-form .sec-title{
+  font-family:"Songti SC","STSong","SimSun","Microsoft YaHei UI",serif;
+}
+html.eye:not(.dark) .paper,
+html.eye:not(.dark) .paper.eye-green{
+  background-color:var(--bzl-paper-bg) !important;
+  color:var(--bzl-paper-ink);
+}
+html.eye:not(.dark) .paper .paper-textarea,
+html.eye:not(.dark) .paper.eye-green .paper-textarea{
+  --paper-line:var(--bzl-paper-line);
+  color:var(--bzl-paper-ink);
+  caret-color:var(--bzl-paper-ink);
+}
+html.eye:not(.dark) #fBody.is-empty::before{ color:#9B9384; }
+
+/* 方案 D · 曜石护眼（夜间模式） */
+html.dark{
+  color-scheme:dark;
+  --primary:#3B82F6; --primary-dark:#2563EB; --primary-bright:#60A5FA; --primary-light:rgba(59,130,246,.16);
+  --gold:#E2C374; --gold-soft:rgba(226,195,116,.14);
+  --bg:#0E131B; --canvas:#111722; --surface:#171F2E; --border:#253247; --border-strong:#334563;
+  --text:#EEF2F8; --text-sub:#A6B4C8; --muted:#7A8CA5; --input-bg:#111722; --input-focus:#192334;
+  --ask:#F87171; --ans:#60A5FA; --green:#34D399; --green-soft:rgba(52,211,153,.14); --amber:#FBBF24; --amber-soft:rgba(251,191,36,.15);
+  --danger:#F87171; --danger-soft:rgba(248,113,113,.15);
+  --shadow-sm:0 2px 8px rgba(0,0,0,.28); --shadow-md:0 8px 24px rgba(0,0,0,.38);
+  /* 侧栏：石墨暗栏 + 天青警蓝选中态 */
+  --side-bg:#121823; --side-border:#1F293A;
+  --side-text:#9AA8BD; --side-muted:#64748B; --side-hover:rgba(255,255,255,.05);
+  --side-active-bg:#1B2638; --side-active-text:#F1F5F9; --side-active-border:#2C3F5E;
+  --side-active-icon:#60A5FA; --side-accent-bar:#3B82F6;
+  --side-logo-bg:#2563EB; --side-logo-fg:#FFFFFF;
+  --side-foot-border:#1F293A; --side-foot-text:#7A8CA5; --side-dot:#34D399;
+  /* 业务模块语义色（暗底高对比不刺眼） */
+  --bzl-warn-bg:#2C2414; --bzl-warn-bd:#5B461E; --bzl-warn-fg:#FCD34D;
+  --bzl-ok-bg:#132A22; --bzl-ok-bd:#1F5A42; --bzl-ok-fg:#6EE7B7;
+  --bzl-bad-bg:#2E171B; --bzl-bad-bd:#632930; --bzl-bad-fg:#FCA5A5;
+  --bzl-node-in-bg:#132B23; --bzl-node-in-bd:#226148; --bzl-node-in-fg:#6EE7B7;
+  --bzl-node-out-bg:#31181C; --bzl-node-out-bd:#6E2C34; --bzl-node-out-fg:#FCA5A5;
+  --bzl-node-ctr-bg:#2563EB; --bzl-node-ctr-bd:#3B82F6;
+  --bzl-mm-bg:#171F2E; --bzl-mm-bd:#2E3F5A; --bzl-mm-group-bg:#1B2D4A; --bzl-mm-group-bd:#3B66A8;
+  --bzl-mm-cat-bg:#2F2716; --bzl-mm-cat-bd:#6E5724; --bzl-mm-empty-bg:#131A26; --bzl-mm-empty-bd:#243146;
+  --bzl-mm-edge:#526582;
+  --bzl-rg-bg:#171F2E; --bzl-rg-muted-bg:#111722; --bzl-rg-stroke:#4A5D7A; --bzl-rg-lbl-halo:#111722;
+  --bzl-paper-outer:#0D121B; --bzl-paper-bg:#151C28; --bzl-paper-ink:#E8EEF6; --bzl-paper-line:rgba(148,163,184,.16);
+  --bzl-focus-ring:rgba(59,130,246,.28);
+  /* 同步覆盖 app.css 底层 --k-* / --ink-* 变量（消除旧死黑 #121212） */
+  --brand:#3B82F6; --brand-ink:#93C5FD; --brand-soft:#1B2638;
+  --ink-1:#EEF2F8; --ink-2:#A6B4C8; --ink-3:#7A8CA5;
+  --surface-2:#111722;
+  --line-1:#253247; --line-2:#334563;
+  --k-canvas:#111722; --k-bar:#141B27; --k-surface:#171F2E;
+  --k-sb-track:#141B27; --k-sb-thumb:#334155; --k-sb-thumb-hov:#475569;
+  --k-fill:rgba(148,163,184,.12); --k-fill-hov:rgba(148,163,184,.18); --k-fill-act:rgba(148,163,184,.24);
+  --k-ink-1:#EEF2F8; --k-ink-2:#A6B4C8; --k-ink-3:#7A8CA5; --k-ink-4:#53647D;
+  --k-line:#253247; --k-line-2:#334563; --k-line-paper:#171F2E; --k-line-ctl:#334563;
+  --k-row-hov:rgba(148,163,184,.08);
+  --k-accent:#3B82F6; --k-accent-hov:#60A5FA; --k-accent-act:#2563EB;
+  --k-accent-soft:rgba(59,130,246,.18); --k-accent-ring:rgba(59,130,246,.30);
+  --k-danger:#F87171; --k-danger-soft:rgba(248,113,113,.16); --k-danger-bd:rgba(248,113,113,.42);
+  --k-gp-bg:#141B27; --k-gi-ac-bg:#1D273A;
+  --k-tip-bg:#1E293B; --k-tip-fg:#F8FAFC;
+  --k-tb-night-bg:#1B2638; --k-tb-night-fg:#60A5FA;
+  --k-tb-eye-bg:#1B2638; --k-tb-eye-fg:#34D399;
+}
+html.dark .paper{
+  background-color:var(--bzl-paper-bg) !important;
+  color:var(--bzl-paper-ink);
+}
+html.dark .paper .paper-textarea{
+  --paper-line:var(--bzl-paper-line);
+  color:var(--bzl-paper-ink);
+  caret-color:var(--bzl-paper-ink);
+}
+html.dark .g-item{ background:#171F2E; border-color:#253247; color:#A6B4C8; }
+html.dark .cp-pop{ background:#171F2E; border-color:#334563; }
+html.dark .cp-nav, html.dark .cp-foot button{ background:#1E293B; border-color:#334563; color:#EEF2F8; }
+html.dark .cp-foot button:hover{ background:#28354B; }
+html.dark .bzl-theme-btn.on{ background:#223047; color:#93C5FD; box-shadow:0 1px 3px rgba(0,0,0,.35); }
+html.eye:not(.dark) .bzl-theme-btn.on{ background:#FDFCF9; color:#1E3A5F; }
+
+/* 原生 select/option 配色统一，防暗色模式下下拉列表闪白刺眼 */
+select option{ background:var(--surface); color:var(--text); }
+html.dark .panel-form select, html.dark select{
+  color-scheme:dark;
+}
+html.dark .bzl-case-toast, html.dark .bzl-xk-toast{
+  background:#223047; color:#F1F5F9; border:1px solid #334563;
+}
+html.eye:not(.dark) .bzl-case-toast, html.eye:not(.dark) .bzl-xk-toast{
+  background:#1E3A5F; color:#FAF8F3;
+}
+
+/* 切换过渡：只过渡颜色，绝不碰尺寸与布局属性 */
+#appShell, .bzl-sidebar, #bzlToolbar, .bzl-viewbar, #bzlHome, #bzlDocTpl, #bzlArchive,
+.panel-form, .paper-area, .bzl-tpl, .bzl-qact, .bzl-record, .bzl-theme-pill, .bzl-theme-btn{
+  transition:background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+
+/* ============ 首页笔录分类网格与编辑器类型菜单分组样式 ============ */
+.bzl-cat-group{ margin-bottom:13px; }
+.bzl-cat-group:last-of-type{ margin-bottom:0; }
+.bzl-cat-head{
+  display:flex; align-items:baseline; gap:8px; margin:0 0 7px; padding-left:2px;
+}
+.bzl-cat-title{ font-size:12.5px; font-weight:700; color:var(--text); letter-spacing:.3px; }
+.bzl-cat-sub{ font-size:11.5px; color:var(--muted); }
+.bzl-cat-grid{ display:grid; gap:9px; }
+.bzl-cat-cols-3{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+.bzl-cat-cols-2{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+.bzl-h2-aux{ margin-top:16px; }
+.bzl-tpl.bzl-tpl-compact{
+  padding:10px 12px; gap:4px; border-radius:11px; min-height:0;
+}
+.bzl-tpl.bzl-tpl-compact .bzl-tpl-top{
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:2px;
+}
+.bzl-tpl.bzl-tpl-compact .bzl-ic{
+  width:28px; height:28px; border-radius:8px; font-size:14px; flex:none;
+}
+.bzl-tpl.bzl-tpl-compact .bzl-badge{
+  position:static; padding:1px 7px; font-size:10.5px; line-height:1.5;
+}
+.bzl-tpl.bzl-tpl-compact .bzl-go-mini{
+  font-size:11.5px; color:var(--muted); font-weight:500; opacity:.75;
+  transition:color .14s ease, opacity .14s ease;
+}
+.bzl-tpl.bzl-tpl-compact:hover .bzl-go-mini{ color:var(--primary); opacity:1; }
+.bzl-tpl.bzl-tpl-compact .bzl-name{
+  font-size:13.5px; font-weight:600; margin-top:1px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.bzl-tpl.bzl-tpl-compact .bzl-desc{
+  font-size:11.5px; line-height:1.4;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+@media (max-width:1120px){
+  .bzl-cat-cols-3{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+
+/* 编辑器顶栏笔录类型菜单（#tpMenu）分组平铺样式 */
+#tpMenu[data-bzl-organized="1"]{
+  min-width:214px; max-width:256px; padding:6px;
+}
+#tpMenu[data-bzl-organized="1"] > * + *{ margin-top:1px; }
+#tpMenu[data-bzl-organized="1"] .tp-group-hd{
+  font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.5px;
+  padding:5px 10px 2px; line-height:1.3; user-select:none; pointer-events:none;
+}
+#tpMenu[data-bzl-organized="1"] .tp-group-sep{
+  height:1px; background:var(--border); margin:4px 6px;
+}
+#tpMenu[data-bzl-organized="1"] > .tp-item,
+#tpMenu[data-bzl-organized="1"] .tp-subwrap > .tp-item{
+  min-height:30px; padding:0 10px; font-size:13.5px;
+}
+#tpMenu[data-bzl-organized="1"] > .tp-item .tp-item-name,
+#tpMenu[data-bzl-organized="1"] .tp-subwrap > .tp-item .tp-item-name{
+  font-size:13.5px;
+}
+#tpMenu[data-bzl-organized="1"] .tp-subwrap[data-docwrap] .tp-sub{
+  top:auto; bottom:0;
+}
+
+.bzl-tpl-sub{
+  grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:8px;
+  background:var(--surface); border:1px solid var(--border); border-radius:12px;
+  padding:10px 12px; box-shadow:var(--shadow-sm);
+}
+.bzl-tpl-sub[hidden]{ display:none; }
+.bzl-tpl-sub .bzl-tpl-sub-t{
+  flex:1 1 100%; font-size:12.5px; color:var(--muted); letter-spacing:.5px;
+}
+.bzl-tpl-sub button{
+  flex:1 1 auto; min-width:96px; height:36px; border-radius:8px;
+  border:1px solid var(--border); background:var(--input-bg); color:var(--text);
+  font-size:13.5px; font-family:inherit; cursor:pointer;
+}
+.bzl-tpl-sub button:hover{ border-color:var(--primary); color:var(--primary); }
+
+/* 第 43 轮 item 1：提取笔录明细栏。默认全藏；编辑器左栏 .grid 带
+ * data-ext（人/场所/物品）时只显示对应组；物品组同时显示所属人组。 */
+.grid .fld.ext-f{display:none}
+.grid[data-ext="person"] .fld.ext-f[data-ext-group="person"]{display:flex}
+.grid[data-ext="place"] .fld.ext-f[data-ext-group="place"]{display:flex}
+.grid[data-ext="item"] .fld.ext-f[data-ext-group="item"]{display:flex}
+.grid[data-ext="item"] .fld.ext-f[data-ext-group="owner"]{display:flex}
+
+/* 第 46 轮：对照纸满高、与左边主纸同高，换一份对照钉在最底。
+ * 撤掉第 45 轮的按内容定高（短稿 240px 像纸条，用户说“稿纸大小
+ * 太奇怪了”）；纸改回 flex:1 撑满对照栏，信息条压成单行贴底
+ * （标题+行数+换一份对照按钮），长稿仍在纸内滚动。纸高再由 JS
+ * 对齐主纸（bzl-home.js __bzlSyncRefPaperHeight）。信息条钉死
+ * 32px：对照栏高 = 视口高-120，工具行 40，32+40=72，纸 = 视口
+ * 高-192，正好等于主纸高（视口高-192），任何窗口尺寸下都同高。 */
+.compare-view .ref-paper{ flex:1 1 auto; min-height:0; }
+.bzl-ref-foot{ flex:0 0 auto; display:flex; align-items:center; gap:10px; height:32px; min-height:32px; max-height:32px; padding:2px 12px; box-sizing:border-box; border-top:1px solid var(--border); background:var(--bg); color:var(--muted); font-size:12px; line-height:1.4; overflow:hidden; }
+.bzl-ref-foot-title{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; font-weight:600; color:var(--text); }
+.bzl-ref-foot-meta{ flex:0 0 auto; white-space:nowrap; color:var(--muted); }
+.bzl-ref-foot-pick{ flex:0 0 auto; margin-top:0; height:26px; line-height:26px; padding:0 10px; font-size:12px; }
+/* ============ 第 60 轮：现勘制作 + 案件（一案多笔录） ============
+ * 复用 .bzl-wrap / .bzl-h2 / .bzl-doc-note / .bzl-foot / .btn；
+ * 颜色只用 var(--...)，深色/护眼主题自动跟随。预览文档固定纸白。 */
+.bzl-case-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.bzl-case-head .bzl-h2{ margin:0; }
+/* BugFix F09：案件页搜索框 + 排序下拉（复用案件表单输入框样式）。 */
+.bzl-case-head .bzl-case-search{ flex:1 1 160px; min-width:120px; max-width:280px; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:34px; padding:6px 12px; font-size:14px; color:var(--text); font-family:inherit; }
+.bzl-case-head .bzl-case-search:focus{ outline:2px solid var(--primary-bright); outline-offset:0; border-color:var(--primary); }
+.bzl-case-head .bzl-case-sort{ flex:0 0 auto; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:34px; padding:6px 8px; font-size:14px; color:var(--text); font-family:inherit; }
+.bzl-case-form{ background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:14px; display:flex; flex-direction:column; gap:10px; }
+.bzl-case-form-t{ font-size:15px; font-weight:600; color:var(--text); }
+.bzl-case-field{ display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text); }
+.bzl-case-field > span{ flex:0 0 64px; color:var(--muted); }
+.bzl-case-in{ flex:1; min-width:0; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:34px; padding:6px 12px; font-size:14px; color:var(--text); font-family:inherit; }
+.bzl-case-in:focus{ outline:2px solid var(--primary-bright); outline-offset:0; border-color:var(--primary); }
+.bzl-case-err{ color:#D93025; font-size:13px; }
+.bzl-case-form-btns{ display:flex; gap:10px; margin-top:2px; }
+.bzl-case-list{ display:flex; flex-direction:column; gap:10px; }
+.bzl-case-row{ display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:6px 8px 6px 16px; }
+.bzl-case-main{ flex:1; min-width:0; text-align:left; background:none; border:0; cursor:pointer; font-family:inherit; padding:8px 0; }
+.bzl-case-name{ font-size:15px; font-weight:600; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bzl-case-meta{ font-size:12px; color:var(--muted); margin-top:3px; }
+.bzl-case-acts{ flex:0 0 auto; display:flex; gap:8px; }
+.bzl-case-empty{ color:var(--muted); font-size:13px; padding:18px 4px; line-height:1.8; }
+.bzl-case-d-head{ display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+.bzl-case-back{ background:none; border:0; cursor:pointer; font-family:inherit; font-size:13px; color:var(--primary); padding:4px 0; }
+.bzl-case-d-title{ font-size:18px; font-weight:700; color:var(--text); flex:1; min-width:0; }
+.bzl-case-d-meta{ font-size:13px; color:var(--muted); margin-bottom:14px; line-height:1.7; }
+.bzl-case-sec-t{ font-size:15px; font-weight:600; color:var(--text); margin:16px 0 8px; }
+.bzl-case-mrow{ display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:6px 8px 6px 14px; margin-bottom:8px; }
+.bzl-case-mmain{ flex:1; min-width:0; text-align:left; background:none; border:0; cursor:pointer; font-family:inherit; padding:6px 0; }
+.bzl-case-mname{ font-size:14px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bzl-case-mmeta{ font-size:12px; color:var(--muted); margin-top:2px; }
+.bzl-case-addrow{ display:flex; gap:10px; margin:4px 0 8px; }
+.bzl-case-picker{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:10px; }
+.bzl-case-picker-t{ font-size:14px; font-weight:600; color:var(--text); margin-bottom:8px; }
+.bzl-case-picker-list{ display:flex; flex-direction:column; gap:6px; max-height:260px; overflow:auto; margin-bottom:10px; }
+.bzl-case-pick{ display:block; width:100%; text-align:left; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; padding:8px 12px; cursor:pointer; font-family:inherit; font-size:14px; color:var(--text); }
+.bzl-case-pick:hover{ border-color:var(--primary); }
+.bzl-case-toast, .bzl-xk-toast{ position:fixed; left:50%; bottom:28px; transform:translateX(-50%); z-index:9999; background:#1F2937; color:#fff; font-size:14px; padding:9px 18px; border-radius:8px; box-shadow:0 4px 16px rgba(0,0,0,.25); pointer-events:none; }
+/* 编辑器顶栏案件选择器 */
+.bzl-case-selwrap{ display:inline-flex; align-items:center; gap:6px; margin-left:auto; }
+.bzl-case-sellab{ font-size:13px; color:var(--muted); white-space:nowrap; }
+.bzl-case-sel{ background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:32px; padding:4px 8px; font-size:13px; color:var(--text); font-family:inherit; max-width:180px; }
+.bzl-case-sel:disabled{ opacity:.55; }
+/* ---- 现勘 ---- */
+.bzl-xk-wrap{ max-width:1280px; }
+.bzl-xk-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.bzl-xk-head .bzl-h2{ margin:0; }
+.bzl-xk-tools{ display:flex; gap:8px; flex-wrap:wrap; }
+.bzl-xk-bar{ display:flex; align-items:center; gap:10px; margin:12px 0; flex-wrap:wrap; }
+.bzl-xk-sel{ flex:1; min-width:200px; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:34px; padding:6px 10px; font-size:14px; color:var(--text); font-family:inherit; }
+.bzl-xk-picker{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-bottom:12px; }
+.bzl-xk-picker-t{ font-size:14px; font-weight:600; color:var(--text); margin-bottom:8px; }
+.bzl-xk-picker-list{ display:flex; flex-direction:column; gap:6px; max-height:220px; overflow:auto; margin-bottom:10px; }
+.bzl-xk-pick{ display:block; width:100%; text-align:left; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; padding:8px 12px; cursor:pointer; font-family:inherit; font-size:14px; color:var(--text); }
+.bzl-xk-pick:hover{ border-color:var(--primary); }
+.bzl-xk-cols{ display:flex; gap:16px; align-items:flex-start; }
+.bzl-xk-left{ flex:1 1 46%; min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 18px; }
+.bzl-xk-right{ flex:1 1 54%; min-width:0; position:sticky; top:0; }
+.bzl-xk-sec-t{ font-size:15px; font-weight:600; color:var(--text); margin:2px 0 10px; }
+.bzl-xk-sec-t:not(:first-child){ margin-top:18px; }
+.bzl-xk-field{ display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text); margin-bottom:10px; }
+.bzl-xk-field > span{ flex:0 0 64px; color:var(--muted); }
+.bzl-xk-in{ flex:1; min-width:0; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:34px; padding:6px 12px; font-size:14px; color:var(--text); font-family:inherit; }
+.bzl-xk-in:focus{ outline:2px solid var(--primary-bright); outline-offset:0; border-color:var(--primary); }
+.bzl-xk-table{ width:100%; border-collapse:collapse; table-layout:fixed; font-size:13px; }
+.bzl-xk-table th{ text-align:center; color:var(--muted); font-weight:500; padding:6px 4px; border-bottom:1px solid var(--border); }
+.bzl-xk-table th:nth-child(1){ width:34px; } .bzl-xk-table th:nth-child(2){ width:15%; }
+.bzl-xk-table th:nth-child(3){ width:52px; } .bzl-xk-table th:nth-child(8){ width:90px; }
+.bzl-xk-table td{ padding:4px 3px; border-bottom:1px solid var(--border); vertical-align:middle; }
+.bzl-xk-no{ text-align:center; color:var(--muted); }
+.bzl-xk-cell-in{ width:100%; box-sizing:border-box; background:var(--input-bg); border:1px solid transparent; border-radius:6px; min-height:30px; padding:4px 6px; font-size:13px; color:var(--text); font-family:inherit; }
+.bzl-xk-cell-in:focus{ outline:none; border-color:var(--primary); background:var(--surface); }
+.bzl-xk-op{ white-space:nowrap; text-align:center; }
+.bzl-xk-op .btn{ padding:0 6px; min-width:24px; margin-right:2px; }
+.bzl-xk-op .btn:last-child{ margin-right:0; }
+.bzl-xk-addrow{ margin-top:10px; }
+/* 预览：固定纸白（文档本身），不受深色/护眼主题影响 */
+.bzl-xk-preview{ background:#fff; border:1px solid var(--border); border-radius:6px; box-shadow:var(--shadow-md); padding:28px 30px; color:#000; }
+.bzl-xk-doc{ font-family:SimSun,serif; font-size:14pt; line-height:1.6; color:#000; }
+.bzl-xk-doc-t{ font-family:SimHei,sans-serif; font-size:20pt; font-weight:700; text-align:center; margin-bottom:12pt; }
+.bzl-xk-doc-info{ font-size:14pt; margin-bottom:10pt; text-align:left; }
+.bzl-xk-doc-tbl{ width:100%; border-collapse:collapse; table-layout:fixed; }
+.bzl-xk-doc-tbl th, .bzl-xk-doc-tbl td{ border:1px solid #000; font-size:12pt; line-height:1.5; padding:4pt 3pt; vertical-align:middle; word-break:break-all; }
+.bzl-xk-doc-tbl th{ text-align:center; }
+.bzl-xk-doc-tbl td.c{ text-align:center; }
+.bzl-xk-doc-tbl td.l{ text-align:left; }
+.bzl-xk-doc-tbl th:nth-child(1), .bzl-xk-doc-tbl td:nth-child(1){ width:7.3%; }
+.bzl-xk-doc-tbl th:nth-child(2), .bzl-xk-doc-tbl td:nth-child(2){ width:21.3%; }
+.bzl-xk-doc-tbl th:nth-child(3), .bzl-xk-doc-tbl td:nth-child(3){ width:9.1%; }
+.bzl-xk-doc-tbl th:nth-child(4), .bzl-xk-doc-tbl td:nth-child(4){ width:18.2%; }
+.bzl-xk-doc-tbl th:nth-child(5), .bzl-xk-doc-tbl td:nth-child(5){ width:15.2%; }
+.bzl-xk-doc-tbl th:nth-child(6), .bzl-xk-doc-tbl td:nth-child(6){ width:15.2%; }
+.bzl-xk-doc-tbl th:nth-child(7), .bzl-xk-doc-tbl td:nth-child(7){ width:13.7%; }
+.bzl-xk-doc-sign{ text-align:right; font-size:14pt; margin-top:14pt; }
+/* R76：登记表 / 勘验笔录页签（照编辑器 .side-tab 样式）。 */
+#bzlXkTabs{ display:flex; align-items:center; gap:2px; margin:12px 0; }
+#bzlXkTabs .side-tab{ cursor:pointer; }
+/* R76：正文窗格 */
+.bzl-xk-body-bar{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.bzl-xk-body-bar .bzl-xk-sec-t{ margin:0; }
+.bzl-xk-hint{ font-size:12px; color:var(--muted); margin:8px 0; }
+.bzl-xk-body-in{ width:100%; box-sizing:border-box; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:420px; padding:10px 12px; font-size:14px; line-height:1.7; color:var(--text); font-family:inherit; resize:vertical; }
+.bzl-xk-body-in:focus{ outline:2px solid var(--primary-bright); outline-offset:0; border-color:var(--primary); }
+/* R76：正文预览段落 */
+.bzl-xk-doc-p{ font-size:14pt; margin:0 0 6pt; text-align:left; }
+
+/* ---------- 第 63 轮：资金分析 ---------- */
+.bzl-zj-wrap{ max-width:1280px; }
+.bzl-zj-head{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.bzl-zj-head .bzl-h2{ margin:0; }
+.bzl-zj-tools{ display:flex; gap:8px; flex-wrap:wrap; margin-left:auto; }
+.bzl-zj-sec-t{ font-size:15px; font-weight:600; color:var(--text); margin:18px 0 8px; }
+.bzl-zj-throw{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:12px 0 4px; font-size:14px; color:var(--text); }
+.bzl-zj-th{ width:130px; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:32px; padding:4px 10px; font-size:14px; color:var(--text); font-family:inherit; }
+.bzl-zj-bigonly{ display:inline-flex; align-items:center; gap:5px; font-size:13px; color:var(--text); cursor:pointer; margin-left:auto; }
+.bzl-zj-import{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:10px; }
+.bzl-zj-import-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.bzl-zj-sel{ background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:34px; padding:4px 8px; font-size:14px; color:var(--text); font-family:inherit; }
+.bzl-zj-file{ font-size:13px; color:var(--text); max-width:340px; }
+.bzl-zj-import-msg{ font-size:13px; color:var(--text); margin-top:10px; line-height:1.7; }
+.bzl-zj-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:10px 0 4px; }
+.bzl-zj-card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+.bzl-zj-card-k{ font-size:13px; color:var(--muted); }
+.bzl-zj-card-v{ font-size:19px; font-weight:700; color:var(--text); margin-top:4px; word-break:break-all; }
+.bzl-zj-card-s{ font-size:12px; color:var(--muted); margin-top:2px; }
+.bzl-zj-flowwrap{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 12px; overflow:auto; }
+.bzl-zj-flow{ display:block; width:100%; min-width:640px; height:auto; }
+.bzl-zj-edge{ fill:none; stroke-linecap:round; opacity:.75; }
+.bzl-zj-edge.in{ stroke:#16a34a; }
+.bzl-zj-edge.out{ stroke:#dc2626; }
+.bzl-zj-node rect{ stroke-width:1; }
+.bzl-zj-node.in rect{ fill:var(--bzl-node-in-bg); stroke:var(--bzl-node-in-bd); }
+.bzl-zj-node.out rect{ fill:var(--bzl-node-out-bg); stroke:var(--bzl-node-out-bd); }
+.bzl-zj-node.center rect{ fill:var(--bzl-node-ctr-bg); stroke:var(--bzl-node-ctr-bd); }
+.bzl-zj-node text{ font-size:13px; fill:var(--text); font-family:inherit; }
+.bzl-zj-node.center text{ fill:#fff; }
+.bzl-zj-node-amt{ font-size:12px !important; }
+.bzl-zj-node.in .bzl-zj-node-amt{ fill:var(--bzl-node-in-fg); }
+.bzl-zj-node.out .bzl-zj-node-amt{ fill:var(--bzl-node-out-fg); }
+.bzl-zj-empty{ font-size:13px; color:var(--muted); padding:10px 2px; }
+.bzl-zj-tblwrap{ overflow:auto; }
+.bzl-zj-tbl{ width:100%; border-collapse:collapse; background:var(--surface); font-size:13px; }
+.bzl-zj-tbl th, .bzl-zj-tbl td{ border:1px solid var(--border); padding:7px 9px; text-align:center; color:var(--text); }
+.bzl-zj-tbl th{ background:var(--input-bg); font-weight:600; }
+.bzl-zj-tbl td.l{ text-align:left; }
+.bzl-zj-tbl td.in{ color:var(--bzl-ok-fg); }
+.bzl-zj-tbl td.out{ color:var(--bzl-bad-fg); }
+.bzl-zj-tbl tr.bzl-zj-big td{ background:var(--bzl-bad-bg); }
+.bzl-zj-srclist{ display:flex; flex-direction:column; gap:8px; }
+.bzl-zj-src{ display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:8px 12px; }
+.bzl-zj-src-main{ flex:1; min-width:0; }
+.bzl-zj-src-name{ font-size:14px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bzl-zj-src-meta{ font-size:12px; color:var(--muted); margin-top:2px; }
+
+/* ---------- 第 78 轮：资金分析扩充（批量导入/关系图/链路/TOP/报告/质检） ---------- */
+.bzl-zj-date{ width:150px; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:32px; padding:4px 10px; font-size:14px; color:var(--text); font-family:inherit; }
+.bzl-zj-q{ width:180px; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:32px; padding:4px 10px; font-size:14px; color:var(--text); font-family:inherit; }
+.bzl-zj-dedup-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; font-size:14px; color:var(--text); }
+.bzl-zj-rel{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 12px; overflow:auto; }
+.bzl-zj-rel-bar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+.bzl-zj-rel-svgwrap{ overflow:auto; }
+.bzl-zj-rel-svg{ display:block; width:100%; min-width:640px; height:auto; }
+.bzl-zj-chain{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+.bzl-zj-chain-bar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; font-size:14px; color:var(--text); }
+.bzl-zj-top-bar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+.bzl-zj-drill{ display:flex; align-items:center; gap:8px; font-size:14px; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:6px 10px; margin-bottom:8px; }
+/* R86 D25：[hidden] 须压过 display:flex，否则清除筛选后横幅不消失。 */
+.bzl-zj-drill[hidden]{ display:none; }
+.bzl-zj-reports{ display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+.bzl-zj-qc-pass{ color:var(--bzl-ok-fg); font-weight:600; }
+.bzl-zj-qc-fail{ color:var(--bzl-bad-fg); font-weight:600; }
+.bzl-zj-qc-skip{ color:var(--muted); }
+
+.bzl-case-zj{ margin-top:4px; }
+
+/* ---------- 第 64 轮：哈希校验 ---------- */
+.bzl-hs-wrap{ max-width:1280px; }
+.bzl-hs-head{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.bzl-hs-head .bzl-h2{ margin:0; }
+.bzl-hs-sec-t{ font-size:15px; font-weight:600; color:var(--text); margin:18px 0 8px; }
+.bzl-hs-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:10px 0; font-size:14px; color:var(--text); }
+.bzl-hs-sel{ background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:34px; padding:4px 8px; font-size:14px; color:var(--text); font-family:inherit; }
+.bzl-hs-file{ font-size:13px; color:var(--text); max-width:340px; }
+.bzl-hs-text{ width:100%; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:14px; color:var(--text); font-family:inherit; resize:vertical; }
+.bzl-hs-exp{ flex:1; min-width:260px; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:34px; padding:4px 10px; font-size:14px; color:var(--text); font-family:inherit; }
+.bzl-hs-prog{ margin:10px 0; }
+.bzl-hs-bar{ height:8px; background:var(--input-bg); border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+.bzl-hs-fill{ height:100%; width:0; background:var(--primary); }
+.bzl-hs-prog-t{ font-size:13px; color:var(--muted); margin-top:4px; word-break:break-all; }
+.bzl-hs-result{ margin:6px 0 4px; }
+.bzl-hs-tbl{ width:100%; border-collapse:collapse; background:var(--surface); font-size:13px; }
+.bzl-hs-tbl th, .bzl-hs-tbl td{ border:1px solid var(--border); padding:7px 9px; text-align:center; color:var(--text); }
+.bzl-hs-tbl th{ background:var(--input-bg); font-weight:600; }
+.bzl-hs-tbl td.l{ text-align:left; }
+.bzl-hs-hash{ font-family:monospace; font-size:12px; word-break:break-all; }
+.bzl-hs-match{ color:var(--bzl-ok-fg); font-weight:600; }
+.bzl-hs-nomatch{ color:var(--bzl-bad-fg); font-weight:600; }
+.bzl-hs-row-match td{ background:var(--bzl-ok-bg); }
+.bzl-hs-row-bad td{ background:var(--bzl-bad-bg); }
+.bzl-hs-row-ok td{ background:var(--bzl-ok-bg); }
+.bzl-hs-empty{ font-size:13px; color:var(--muted); padding:10px 2px; }
+.bzl-hs-lists{ display:flex; flex-direction:column; gap:8px; }
+.bzl-hs-list{ display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:8px 12px; flex-wrap:wrap; }
+.bzl-hs-list-main{ flex:1; min-width:0; }
+.bzl-hs-list-name{ font-size:14px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bzl-hs-list-meta{ font-size:12px; color:var(--muted); margin-top:2px; }
+
+/* ---------- 第 65 轮：案件管理扩展 ---------- */
+.bzl-case-ev-note{ font-size:13px; color:var(--muted); line-height:1.7; margin:2px 0 10px; }
+.bzl-ev-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.bzl-ev-cat{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+.bzl-ev-cat-h{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.bzl-ev-cat-t{ font-size:14px; font-weight:600; color:var(--text); }
+.bzl-ev-add{ flex:0 0 auto; }
+.bzl-ev-list{ display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+.bzl-ev-empty{ font-size:12px; color:var(--muted); padding:4px 2px; }
+.bzl-ev-item{ display:flex; align-items:flex-start; gap:8px; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; padding:6px 8px; }
+.bzl-ev-main{ flex:1; min-width:0; text-align:left; background:none; border:0; cursor:pointer; font-family:inherit; padding:2px 0; }
+.bzl-ev-main:disabled{ cursor:default; }
+.bzl-ev-name{ font-size:13px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bzl-ev-meta{ font-size:12px; color:var(--muted); margin-top:2px; }
+.bzl-ev-hash{ font-size:12px; color:var(--bzl-ok-fg); font-family:monospace; margin-top:2px; word-break:break-all; }
+.bzl-ev-acts{ flex:0 0 auto; display:flex; gap:6px; }
+.bzl-ev-formwrap{ margin-top:8px; display:flex; flex-direction:column; gap:8px; }
+.bzl-ev-form-t{ font-size:13px; font-weight:600; color:var(--text); }
+.bzl-ev-in{ width:100%; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:34px; padding:6px 10px; font-size:14px; color:var(--text); font-family:inherit; box-sizing:border-box; }
+.bzl-ev-sum{ font-size:13px; color:var(--muted); margin-top:10px; }
+.bzl-dj-title{ font-size:16px; font-weight:700; color:var(--text); text-align:center; margin:12px 0 6px; }
+.bzl-dj-info{ font-size:13px; color:var(--muted); margin-bottom:10px; line-height:1.7; }
+.bzl-dj-h{ font-size:14px; font-weight:600; color:var(--text); margin:14px 0 6px; }
+.bzl-dj-tbl{ width:100%; border-collapse:collapse; background:var(--surface); font-size:13px; }
+.bzl-dj-tbl th, .bzl-dj-tbl td{ border:1px solid var(--border); padding:7px 9px; text-align:center; color:var(--text); }
+.bzl-dj-tbl th{ background:var(--input-bg); font-weight:600; }
+.bzl-dj-tbl td.l{ text-align:left; }
+.bzl-dj-note{ font-size:12px; color:var(--muted); margin-top:4px; }
+.bzl-mm-wrap{ overflow:auto; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:8px; margin:6px 0 4px; max-height:520px; }
+.bzl-mm-svg{ display:block; }
+.bzl-mm-edge{ fill:none; stroke:var(--bzl-mm-edge); stroke-width:1.5; }
+.bzl-mm-node rect{ fill:var(--bzl-mm-bg); stroke:var(--bzl-mm-bd); }
+.bzl-mm-node.root rect{ fill:var(--primary); stroke:var(--primary); }
+.bzl-mm-node.root text{ fill:#ffffff; font-weight:600; }
+.bzl-mm-node.group rect{ fill:var(--bzl-mm-group-bg); stroke:var(--bzl-mm-group-bd); }
+.bzl-mm-node.category rect{ fill:var(--bzl-mm-cat-bg); stroke:var(--bzl-mm-cat-bd); }
+.bzl-mm-node.empty rect{ fill:var(--bzl-mm-empty-bg); stroke:var(--bzl-mm-empty-bd); }
+.bzl-mm-node text{ font-size:13px; fill:var(--text); font-family:inherit; }
+.bzl-mm-node.clickable{ cursor:pointer; }
+.bzl-mm-node.clickable:hover rect{ stroke:var(--primary); stroke-width:2; }
+
+/* ---------- 第 65 轮：哈希导入提取笔录（多选） ---------- */
+.bzl-hs-cb{ width:16px; height:16px; accent-color:var(--primary); vertical-align:middle; cursor:pointer; }
+
+/* ---------- 第 66 轮：照片一键排版 ---------- */
+.bzl-ph-wrap{ padding:14px 18px 24px; max-width:1180px; }
+.bzl-ph-head{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.bzl-ph-hint{ font-size:12px; color:var(--muted); }
+.bzl-ph-set{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
+.bzl-ph-lab{ font-size:13px; color:var(--muted); }
+.bzl-ph-in{ width:150px; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:34px; padding:6px 10px; font-size:14px; color:var(--text); font-family:inherit; box-sizing:border-box; }
+.bzl-ph-seg{ display:flex; gap:0; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+.bzl-ph-segbtn{ background:var(--input-bg); border:0; border-right:1px solid var(--border); min-height:34px; padding:6px 12px; font-size:14px; color:var(--text); font-family:inherit; cursor:pointer; }
+.bzl-ph-segbtn:last-child{ border-right:0; }
+.bzl-ph-segbtn.active{ background:var(--primary); color:#fff; }
+.bzl-ph-row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+.bzl-ph-note{ flex:1; min-width:300px; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-size:14px; color:var(--text); font-family:inherit; box-sizing:border-box; resize:vertical; }
+.bzl-ph-main{ display:flex; gap:14px; align-items:flex-start; }
+.bzl-ph-listwrap{ flex:0 0 340px; min-width:0; }
+.bzl-ph-prevwrap{ flex:1; min-width:0; }
+.bzl-ph-sec-t{ font-size:14px; font-weight:600; color:var(--text); margin-bottom:8px; }
+.bzl-ph-list{ display:flex; flex-direction:column; gap:8px; max-height:640px; overflow:auto; padding-right:4px; }
+.bzl-ph-empty{ font-size:13px; color:var(--muted); padding:12px; }
+.bzl-ph-item{ display:flex; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:8px; align-items:center; }
+/* R92-④：可拖拽重排的列表项（拖动时半透明）。 */
+.bzl-ph-item[draggable="true"]{ cursor:grab; }
+.bzl-ph-item.bzl-ph-dragging{ opacity:.45; }
+.bzl-ph-thumb{ width:72px; height:72px; object-fit:cover; border-radius:6px; background:var(--input-bg); flex:0 0 auto; }
+.bzl-ph-item-mid{ flex:1; min-width:0; }
+.bzl-ph-item-name{ font-size:13px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bzl-ph-cap-in{ width:100%; margin-top:6px; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; min-height:30px; padding:4px 8px; font-size:13px; color:var(--text); font-family:inherit; box-sizing:border-box; }
+.bzl-ph-item-acts{ flex:0 0 auto; display:flex; flex-direction:column; gap:4px; }
+.bzl-ph-mini{ width:26px; height:24px; padding:0; background:var(--input-bg); border:1px solid var(--border); border-radius:6px; font-size:12px; color:var(--text); cursor:pointer; }
+.bzl-ph-mini:disabled{ opacity:.35; cursor:default; }
+.bzl-ph-prev{ display:flex; flex-direction:column; gap:16px; align-items:center; max-height:640px; overflow:auto; padding:4px; }
+.bzl-ph-page{ background:#fff; color:#000; box-shadow:0 2px 12px rgba(0,0,0,.18); position:relative; box-sizing:border-box; overflow:hidden; flex:0 0 auto; }
+.bzl-ph-ptitle{ text-align:center; font-family:SimHei,SimSun,serif; font-size:24px; font-weight:700; margin-bottom:4px; }
+.bzl-ph-pnote{ text-align:center; font-size:16px; margin-bottom:2px; }
+.bzl-ph-pgrid{ display:flex; flex-wrap:wrap; }
+.bzl-ph-pcell{ box-sizing:border-box; display:flex; flex-direction:column; align-items:center; }
+.bzl-ph-pimgbox{ display:flex; align-items:center; justify-content:center; }
+.bzl-ph-pimgbox img{ object-fit:contain; display:block; }
+.bzl-ph-pcap{ text-align:center; font-size:16px; margin-top:7px; word-break:break-all; }
+.bzl-ph-pmaker{ text-align:right; font-size:16px; margin-top:14px; }
+.bzl-ph-pmaker div{ margin-top:4px; }
+.bzl-ph-ppageno{ position:absolute; left:15mm; right:15mm; bottom:12mm; text-align:center; font-size:13px; color:#333; }
+
+/* ---------- 第 67 轮：打开存档 ---------- */
+#maskArchive .modal{ width:min(640px,100%); height:min(480px,88vh); display:flex; flex-direction:column; }
+#maskArchive .modal > *:not(#bzlArList){ flex:0 0 auto; }
+#maskArchive #bzlArList{ flex:1 1 auto; min-height:0; overflow:auto; }
+#maskArchive .draft-list{ flex:1 1 auto; min-height:0; overflow:auto; max-height:none; }
+#bzlArRecycle{ margin-right:auto; }
+.bzl-ar-row{ display:flex; align-items:center; gap:10px; padding:10px; border-bottom:1px solid var(--border); cursor:pointer; }
+.bzl-ar-row:hover{ background:var(--input-bg); }
+.bzl-ar-check{ flex:none; width:16px; height:16px; }
+.bzl-ar-main{ flex:1; min-width:0; }
+.bzl-ar-title{ font-size:14px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bzl-ar-meta{ font-size:12px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bzl-ar-snip{ font-size:12px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bzl-ar-acts{ flex:none; display:flex; gap:6px; }
+/* R75：第 13 项——内嵌存档页的 bzl 专区（现场勘验/电子提取笔录 + 回收站）。 */
+.bzl-archive-bzl{ margin:16px 0 8px; }
+.bzl-archive-bzl-t{ font-size:15px; font-weight:600; color:var(--text); margin:18px 0 6px; }
+.bzl-archive-bzl-empty{ font-size:13px; color:var(--muted); padding:8px 10px; }
+.bzl-ar-batch .draft-batch{ display:flex; gap:6px; align-items:center; }
+
+/* ---------- 第 68 轮：电子数据现场提取笔录（独立文书） ---------- */
+.bzl-ex-wrap{ max-width:1240px; margin:0 auto; }
+.bzl-ex-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:12px; }
+.bzl-ex-head h2{ margin:0; }
+/* R75：记录栏改成标签页（横排标签，照编辑器 #bzlEditorTabs）。 */
+.bzl-ex-bar{ display:flex; gap:8px; align-items:center; margin-bottom:14px; }
+#bzlExTabs{ flex:1; min-width:0; overflow:hidden; display:flex; align-items:center; gap:2px; }
+#bzlExTabs .side-tab{ cursor:pointer; }
+.bzl-ex-bar .bzl-ed-tab-add{ flex:none; }
+.bzl-ex-group{ margin-bottom:16px; }
+.bzl-ex-group h3{ font-size:15px; margin:0 0 8px; }
+.bzl-ex-field{ margin-bottom:8px; }
+.bzl-ex-field label{ display:block; font-size:13px; color:var(--muted); margin-bottom:3px; }
+.bzl-ex-field input[type=text], .bzl-ex-field textarea{ width:100%; box-sizing:border-box; font-size:14px; padding:7px 9px; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-family:inherit; }
+.bzl-ex-field input[type=text]:focus, .bzl-ex-field textarea:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 3px var(--bzl-focus-ring); background:var(--input-focus); }
+.bzl-ex-field textarea{ min-height:64px; resize:vertical; }
+.bzl-ex-grid{ width:100%; border-collapse:collapse; table-layout:fixed; }
+.bzl-ex-grid th, .bzl-ex-grid td{ border:1px solid var(--border); padding:0; font-size:13px; color:var(--text); }
+.bzl-ex-grid th{ background:var(--input-bg); padding:6px 4px; font-weight:600; text-align:left; }
+.bzl-ex-grid th.bzl-ex-op, .bzl-ex-grid td.bzl-ex-op{ width:34px; text-align:center; }
+.bzl-ex-grid td input{ width:100%; box-sizing:border-box; border:0; padding:6px 4px; font-size:13px; background:transparent; color:var(--text); font-family:inherit; }
+.bzl-ex-grid td .btn{ margin:2px 0; }
+.bzl-ex-actions{ display:flex; gap:8px; margin:16px 0; flex-wrap:wrap; }
+/* 左右两栏（左填表、右实时稿纸预览）：按 46% / 54% 自适应，避免展开后左宽右窄 */
+.bzl-ex-cols{ display:flex; gap:18px; align-items:flex-start; }
+.bzl-ex-col-form{ flex:1 1 46%; min-width:0; }
+.bzl-ex-col-pv{ flex:1 1 54%; min-width:0; position:sticky; top:12px; }
+@media (max-width:960px){
+  .bzl-ex-cols{ flex-direction:column; }
+  .bzl-ex-col-pv{ position:static; width:100%; }
+}
+.bzl-ex-col-pv .bzl-ex-preview h3{ font-size:15px; margin:0 0 8px; }
+/* R75：右侧稿纸（横线稿纸，照编辑器 .paper-textarea 的横线：30px 一格，
+ * KaiTi；标题/清单标题占两格，附表盖白底、不透横线）。 */
+#bzlExtract .bzl-ex-preview .paper-area{
+  background:var(--bzl-paper-bg); border:1px solid var(--border); border-radius:10px; overflow:hidden;
+}
+#bzlExPaper{
+  min-height:640px; padding:14px 20px 20px 20px; border:0;
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--paper-lh) - 1px), var(--paper-line) calc(var(--paper-lh) - 1px), var(--paper-line) var(--paper-lh));
+  background-origin:content-box; background-clip:content-box;
+}
+.bzl-ex-paper-title, .bzl-ex-paper-sub{
+  font:20px/60px KaiTi,"楷体","Kaiti SC",serif; text-align:center;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  /* R96-fix(#10): 标题占两格(60px)，盖纸面底色避免30px横线横穿标题正中。 */
+  background:var(--bzl-paper-bg);
+}
+.bzl-ex-paper-line{
+  font:17px/30px KaiTi,"楷体","Kaiti SC",serif; color:var(--bzl-paper-ink);
+  white-space:pre-wrap; word-break:break-all;
+}
+.bzl-ex-paper-sig{ font-size:15px; }
+.bzl-ex-paper-blank{ height:30px; }
+#bzlExPaper .ex-table{ border-collapse:collapse; width:100%; table-layout:fixed; background:var(--bzl-paper-bg); color:var(--bzl-paper-ink); }
+#bzlExPaper .ex-table td{ border:1px solid var(--bzl-paper-ink); font-size:13px; padding:4px 6px; vertical-align:top; word-break:break-all; }
+#bzlExPaper .ex-table .ex-sigcell{ font-size:12px; }
+html.dark #bzlExPaper .bzl-ex-paper-line, html.dark #bzlExPaper .bzl-ex-paper-title, html.dark #bzlExPaper .bzl-ex-paper-sub{ color:var(--bzl-paper-ink); }
+html.dark #bzlExPaper .ex-table{ background:var(--bzl-paper-bg); }
+html.dark #bzlExPaper .ex-table td{ border-color:rgba(232,238,246,.35); }
+
+/* R90 跨笔录比对（v1）：复用 .bzl-wrap / .bzl-h2 / .bzl-foot / .btn / .bzl-case-toast / .bzl-hs-cb；
+ * 差异色复用校验错误红 var(--k-danger)。 */
+#bzlCompare .bzl-cmp-sum{ font-size:14px; font-weight:600; margin:4px 0 10px; }
+#bzlCompare .bzl-cmp-hits{ margin:0 0 12px; }
+#bzlCompare .bzl-cmp-hit{ padding:4px 6px; font-size:13px; color:var(--k-danger); cursor:pointer; border-radius:6px; }
+#bzlCompare .bzl-cmp-hit:hover{ background:var(--primary-light); }
+#bzlCompare .bzl-cmp-hit-no{ font-weight:600; }
+#bzlCompare .bzl-cmp-bar{ display:flex; gap:8px; margin:0 0 10px; }
+#bzlCompare .bzl-cmp-bar .btn.on{ background:var(--primary-light); border-color:var(--primary); color:var(--primary); }
+#bzlCompare .bzl-cmp-table{ width:100%; border-collapse:collapse; table-layout:fixed; font-size:13px; }
+/* R96-fix(#5): 法条速查检索栏表单控件统一样式（日间/护眼/夜间自适应）。 */
+#bzlLaw .bzl-ex-bar{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 12px; }
+#bzlLawSel, #bzlLawKw{
+  height:36px; padding:0 12px; border-radius:8px; font-size:13.5px; font-family:inherit;
+  background:var(--input-bg); color:var(--text); border:1px solid var(--border-strong);
+  box-sizing:border-box; outline:none; transition:border-color 140ms ease, box-shadow 140ms ease;
+}
+#bzlLawSel{ min-width:220px; max-width:320px; cursor:pointer; }
+#bzlLawKw{ flex:1; min-width:240px; }
+#bzlLawSel:focus, #bzlLawKw:focus{
+  background:var(--input-focus); border-color:var(--primary); box-shadow:0 0 0 3px var(--bzl-focus-ring);
+}
+#bzlLaw .bzl-zj-date, #bzlZijin .bzl-zj-date.jj-date-input{
+  min-width:124px; cursor:pointer;
+}
+#bzlCompare .bzl-cmp-table th, #bzlCompare .bzl-cmp-table td{ padding:6px 8px; border-bottom:1px solid var(--border); vertical-align:top; text-align:left; word-break:break-word; }
+#bzlCompare .bzl-cmp-table th{ color:var(--muted); font-weight:500; }
+#bzlCompare .bzl-cmp-table td.bzl-cmp-key{ color:var(--muted); white-space:nowrap; width:110px; }
+#bzlCompare .bzl-cmp-table td.bzl-cmp-diff{ color:var(--k-danger); font-weight:600; }
+#bzlCompare .bzl-cmp-table tr.bzl-cmp-diffrow td.bzl-cmp-key{ color:var(--k-danger); font-weight:600; }
+#bzlCompare .bzl-cmp-table tr.bzl-cmp-group td{ font-weight:600; background:var(--surface-muted, rgba(0,0,0,.03)); }
+#bzlCompare .bzl-cmp-colname{ font-weight:600; color:var(--ink-1); }
+#bzlCompare .bzl-cmp-colsub{ font-size:12px; color:var(--muted); margin:2px 0 6px; }
+#bzlCompare .bzl-cmp-pick-title{ font-size:14px; font-weight:600; margin:4px 0 12px; }
+#bzlCompare .bzl-cmp-pick-list{ display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+#bzlCompare .bzl-cmp-pick-row{ display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--border); border-radius:8px; cursor:pointer; }
+#bzlCompare .bzl-cmp-pick-row:has(input:disabled){ opacity:.55; cursor:default; }
+#bzlCompare .bzl-cmp-pick-txt{ font-size:13px; }
+#bzlCompare .bzl-cmp-pick-foreign{ font-size:12px; color:var(--muted); margin-left:auto; }
+#bzlCompare .bzl-cmp-pick-acts{ display:flex; gap:8px; }
+#bzlCompare .bzl-cmp-pick-hint{ font-size:13px; color:var(--muted); margin-top:10px; }
+#bzlCompare .bzl-cmp-empty{ font-size:13px; color:var(--muted); margin:8px 0 16px; }
+
+/* ============ bugfix L18：大字号只改稿纸字号 ============
+   根因：#btnBigFont 原先调 biluDesktop.setZoom → webContents.setZoomFactor，
+   页面 zoom 1→1.2→1.4 时视口宽 1478→1232→1055，响应式布局致工具条
+   (.recorder-toolbar) 宽 1104→858→682、顶栏 [开始] x 839→595、
+   按钮自身 x 1339→1093——连点三档必有一档落空（R93 r93-123~130）。
+   修法：app.js _0x1dd437 不再设页面 zoom（恒 setZoom(1)），只在 .paper
+   上挂 bzl-font-120/140；字号 17px→20.4/23.8px，--paper-lh 30px→36/42px
+   （横线与行距同源，一起缩放）。工具条/顶栏/按钮位置全程不动。 */
+.paper.bzl-font-120{ --paper-lh:36px; }
+.paper.bzl-font-140{ --paper-lh:42px; }
+.paper.bzl-font-120 .paper-textarea{ font-size:20.4px; }
+.paper.bzl-font-140 .paper-textarea{ font-size:23.8px; }
+
+/* ============ 统一全应用页面骨架、卡片、按钮、分段控件、输入控件（三主题自适应） ============ */
+.bzl-page-head{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  flex-wrap:wrap; margin:0 0 14px; min-height:36px;
+}
+.bzl-page-head-left{
+  display:flex; align-items:center; gap:10px; min-width:0; flex-wrap:wrap;
+}
+.bzl-page-head-right, .bzl-page-head-acts{
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto;
+}
+.bzl-page-head .bzl-h2{ margin:0; }
+.bzl-page-badge{
+  display:inline-flex; align-items:center; height:24px; padding:0 9px;
+  border-radius:999px; background:var(--primary-light); color:var(--primary);
+  font-size:12px; font-weight:600; white-space:nowrap;
+}
+
+/* 统一功能卡片容器 */
+.bzl-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:14px;
+  padding:16px 18px; box-shadow:var(--shadow-sm); margin-bottom:14px;
+  box-sizing:border-box;
+}
+.bzl-card:last-of-type{ margin-bottom:14px; }
+.bzl-card-head{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  flex-wrap:wrap; margin:0 0 12px;
+}
+.bzl-card-title{
+  font-size:14.5px; font-weight:700; color:var(--text); margin:0;
+  display:flex; align-items:center; gap:8px; letter-spacing:.2px;
+}
+.bzl-card-title::before{
+  content:""; width:3px; height:14px; border-radius:2px; background:var(--primary); flex:none;
+}
+.bzl-card-sub{ font-size:12.5px; color:var(--muted); margin:0; }
+
+/* 统一全页面按钮规范（不触碰编辑器顶栏 .topbar/#bzlToolbar） */
+#appShell section[id^="bzl"] .btn,
+#bzlCases .btn, #bzlDocTpl .btn, #bzlLaw .btn, #bzlHash .btn, #bzlPhoto .btn,
+#bzlVideo .btn, #bzlArchive .btn, #bzlXiankan .btn, #bzlExtract .btn,
+#bzlZijin .btn, #bzlZijinList .btn, #bzlCompare .btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  height:34px; min-height:34px; padding:0 14px; border-radius:8px !important;
+  font-family:inherit; font-size:13.5px; font-weight:500; line-height:1;
+  white-space:nowrap; box-sizing:border-box; cursor:pointer;
+  background:var(--surface); border:1px solid var(--border-strong); color:var(--text);
+  box-shadow:var(--shadow-sm);
+  transition:background-color .14s ease, border-color .14s ease, color .14s ease, opacity .14s ease;
+}
+#appShell section[id^="bzl"] .btn:hover:not(:disabled){
+  border-color:var(--primary); color:var(--primary); background:var(--primary-light);
+}
+#appShell section[id^="bzl"] .btn.primary{
+  background:var(--primary) !important; border-color:transparent !important;
+  color:#fff !important; font-weight:600;
+  box-shadow:0 2px 8px rgba(22,78,142,.22);
+}
+#appShell section[id^="bzl"] .btn.primary:hover:not(:disabled){
+  background:var(--primary-dark) !important; color:#fff !important;
+}
+#appShell section[id^="bzl"] .btn.danger,
+#appShell section[id^="bzl"] .btn-danger{
+  background:var(--surface) !important; border-color:var(--bzl-bad-bd) !important;
+  color:var(--danger) !important; box-shadow:none;
+}
+#appShell section[id^="bzl"] .btn.danger:hover:not(:disabled),
+#appShell section[id^="bzl"] .btn-danger:hover:not(:disabled){
+  background:var(--danger-soft) !important; border-color:var(--danger) !important;
+  color:var(--danger) !important;
+}
+#appShell section[id^="bzl"] .btn.sm{
+  height:30px; min-height:30px; padding:0 10px; font-size:12.5px; border-radius:7px !important;
+}
+#appShell section[id^="bzl"] .btn:disabled,
+#appShell section[id^="bzl"] button:disabled{
+  opacity:.46; cursor:not-allowed; box-shadow:none;
+}
+
+/* 统一返回子视图按钮 */
+.bzl-back-btn,
+#appShell section[id^="bzl"] .bzl-case-back,
+#appShell section[id^="bzl"] .bzl-archive-back{
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  height:30px; min-height:30px; padding:0 11px; border-radius:7px;
+  background:var(--surface); border:1px solid var(--border-strong); color:var(--text-sub);
+  font-family:inherit; font-size:13px; font-weight:500; line-height:1;
+  cursor:pointer; white-space:nowrap; box-shadow:var(--shadow-sm);
+  transition:background-color .14s ease, border-color .14s ease, color .14s ease;
+}
+.bzl-back-btn:hover,
+#appShell section[id^="bzl"] .bzl-case-back:hover,
+#appShell section[id^="bzl"] .bzl-archive-back:hover{
+  border-color:var(--primary); color:var(--primary); background:var(--primary-light);
+}
+
+/* 统一分段切换控件（版式 / 页签 / 效力级别筛选 / 存档切换） */
+.bzl-seg{
+  display:inline-flex; align-items:center; gap:2px; padding:3px;
+  background:var(--input-bg); border:1px solid var(--border); border-radius:9px;
+  box-sizing:border-box;
+}
+.bzl-seg > button,
+.bzl-seg .bzl-seg-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  height:28px; min-height:28px; padding:0 12px; border:0 !important;
+  border-radius:6px !important; background:transparent !important; box-shadow:none !important;
+  color:var(--text-sub) !important; font-family:inherit; font-size:13px; font-weight:500;
+  cursor:pointer; white-space:nowrap;
+  transition:background-color .14s ease, color .14s ease;
+}
+.bzl-seg > button:hover:not(.on):not(.active):not(.primary),
+.bzl-seg .bzl-seg-btn:hover:not(.on):not(.active):not(.primary){
+  color:var(--text) !important; background:var(--side-hover) !important;
+}
+.bzl-seg > button.on,
+.bzl-seg > button.active,
+.bzl-seg > button.primary,
+.bzl-seg .bzl-seg-btn.on,
+.bzl-seg .bzl-seg-btn.active{
+  background:var(--surface) !important; color:var(--primary) !important;
+  font-weight:600; box-shadow:0 1px 3px rgba(15,23,42,.12) !important;
+}
+html.dark .bzl-seg > button.on,
+html.dark .bzl-seg > button.active,
+html.dark .bzl-seg > button.primary,
+html.dark .bzl-seg .bzl-seg-btn.on,
+html.dark .bzl-seg .bzl-seg-btn.active{
+  background:#223047 !important; color:#93C5FD !important;
+  box-shadow:0 1px 3px rgba(0,0,0,.35) !important;
+}
+
+/* 统一紧凑“现在”按钮 */
+#appShell section[id^="bzl"] .now-btn.bzl-now-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:26px; min-height:26px; padding:0 9px; border-radius:6px;
+  border:1px solid var(--border-strong); background:var(--surface); color:var(--primary);
+  font-family:inherit; font-size:12px; font-weight:500; cursor:pointer; white-space:nowrap;
+}
+#appShell section[id^="bzl"] .now-btn.bzl-now-btn:hover{
+  border-color:var(--primary); background:var(--primary-light);
+}
+
+/* 统一全应用原生 <input type="file"> 控件（彻底替换浏览器默认丑按钮） */
+#appShell section[id^="bzl"] input[type="file"]{
+  font-family:inherit; font-size:13px; color:var(--text-sub);
+  background:var(--input-bg); border:1px solid var(--border); border-radius:8px;
+  padding:3px 10px 3px 3px; height:34px; box-sizing:border-box;
+  display:inline-flex; align-items:center; max-width:320px; cursor:pointer;
+}
+#appShell section[id^="bzl"] input[type="file"]::file-selector-button{
+  height:26px; padding:0 11px; margin-right:10px;
+  border-radius:6px; border:1px solid var(--border-strong);
+  background:var(--surface); color:var(--text);
+  font-family:inherit; font-size:12.5px; font-weight:500; cursor:pointer;
+  transition:background-color .14s ease, border-color .14s ease, color .14s ease;
+}
+#appShell section[id^="bzl"] input[type="file"]::file-selector-button:hover{
+  border-color:var(--primary); color:var(--primary); background:var(--primary-light);
+}
+
+/* 统一电子提取笔录 (#bzlExForm) 与子页输入框/下拉框边框与聚焦态 */
+#bzlExForm .sec, #bzlExtract .bzl-ex-col-form > .sec{
+  background:var(--surface); border:1px solid var(--border); border-radius:14px;
+  padding:14px 16px 12px; margin-bottom:12px; box-shadow:var(--shadow-sm);
+}
+#bzlExForm input[type="text"], #bzlExForm select, #bzlExForm textarea,
+#bzlExtract .bzl-ex-td input[type="text"]{
+  width:100%; box-sizing:border-box;
+  background:var(--input-bg); border:1px solid var(--border); border-radius:8px;
+  min-height:34px; padding:6px 10px; font-size:13.5px; color:var(--text); font-family:inherit;
+}
+#bzlExForm select{
+  height:34px; appearance:none; -webkit-appearance:none; padding-right:28px; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239AA3B0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 10px center;
+}
+#bzlExForm input[type="text"]:focus, #bzlExForm select:focus, #bzlExForm textarea:focus,
+#bzlExtract .bzl-ex-td input[type="text"]:focus{
+  border-color:var(--primary) !important; outline:none;
+  box-shadow:0 0 0 3px var(--bzl-focus-ring); background:var(--input-focus);
+}
+#bzlExForm .fld label, #bzlExtract .bzl-ex-td-row label{
+  font-size:12.5px; color:var(--text-sub); font-weight:500;
+}
+#bzlExtract .bzl-ex-td{ display:flex; flex-direction:column; gap:8px; }
+#bzlExtract .bzl-ex-td-row{ display:flex; align-items:center; gap:8px; }
+#bzlExtract .bzl-ex-td-row label{ flex:0 0 84px; }
+#bzlExtract .bzl-ex-td-hint{
+  font-size:12.5px; color:var(--muted); padding:8px 10px;
+  background:var(--input-bg); border:1px dashed var(--border); border-radius:8px;
+}
+#bzlExtract .bzl-ex-tbtns{ display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap; }
+#bzlExtract .bzl-ex-preview{
+  background:var(--surface); border:1px solid var(--border); border-radius:14px;
+  padding:14px 16px; box-shadow:var(--shadow-sm);
+}
+#bzlExtract .bzl-ex-preview h3{
+  font-size:14px; font-weight:700; color:var(--text); margin:0 0 10px;
+  display:flex; align-items:center; gap:8px;
+}
+#bzlExtract .bzl-ex-preview h3::before{
+  content:""; width:3px; height:14px; border-radius:2px; background:var(--primary);
+}
+#bzlExtract .bzl-ex-wrap{ max-width:1280px; }
+
+/* 统一案件内嵌详情页样式 */
+.bzl-case-detail-head{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.bzl-case-d-card,
+#bzlCaseDetail .bzl-case-rg,
+#bzlCaseDetail .bzl-case-ev,
+#bzlCaseDetail .bzl-case-dj,
+#bzlCaseDetail .bzl-case-mm{
+  background:var(--surface); border:1px solid var(--border); border-radius:14px;
+  padding:16px 18px; box-shadow:var(--shadow-sm); margin-bottom:14px;
+}
+.bzl-case-d-card .bzl-case-sec-t,
+#bzlCaseDetail .bzl-case-rg .bzl-case-sec-t,
+#bzlCaseDetail .bzl-case-ev .bzl-case-sec-t,
+#bzlCaseDetail .bzl-case-dj .bzl-case-sec-t,
+#bzlCaseDetail .bzl-case-mm .bzl-case-sec-t{ margin:0 0 10px; font-size:14.5px; font-weight:700; display:flex; align-items:center; gap:8px; }
+.bzl-case-d-card .bzl-case-sec-t::before,
+#bzlCaseDetail .bzl-case-rg .bzl-case-sec-t::before,
+#bzlCaseDetail .bzl-case-ev .bzl-case-sec-t::before,
+#bzlCaseDetail .bzl-case-dj .bzl-case-sec-t::before,
+#bzlCaseDetail .bzl-case-mm .bzl-case-sec-t::before{ content:""; width:3px; height:14px; border-radius:2px; background:var(--primary); flex:none; }
+.bzl-case-jumps{
+  display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 0 14px;
+}
+.bzl-case-jump{
+  height:28px; padding:0 11px; border-radius:999px;
+  border:1px solid var(--border); background:var(--surface); color:var(--text-sub);
+  font-family:inherit; font-size:12.5px; font-weight:500; cursor:pointer;
+}
+.bzl-case-jump:hover{ border-color:var(--primary); color:var(--primary); background:var(--primary-light); }
+#bzlCaseDetail .bzl-case-d-meta{
+  display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0 0; font-size:13px; color:var(--text-sub);
+}
+
+/* 统一文书模板表单字段标签 */
+.bzl-doc-new-field{ display:flex; flex-direction:column; gap:5px; }
+.bzl-doc-new-lab{ font-size:12.5px; font-weight:600; color:var(--text-sub); }
+
+/* 统一法条速查布局：工具栏卡 + 分段筛选 + 两列卡片网格 */
+#bzlLaw .bzl-law-toolbar{
+  background:var(--surface); border:1px solid var(--border); border-radius:14px;
+  padding:14px 16px; box-shadow:var(--shadow-sm); margin-bottom:14px;
+  display:flex; flex-direction:column; gap:10px;
+}
+#bzlLaw .bzl-ex-bar{ margin:0; }
+#bzlLaw .bzl-law-tabs-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+}
+#bzlLaw #bzlLawStatus{ margin:0; font-size:12.5px; color:var(--muted); }
+.bzl-law-grid{
+  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px;
+}
+@media (max-width:860px){ .bzl-law-grid{ grid-template-columns:1fr; } }
+.bzl-law-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:13px;
+  padding:14px 16px; box-shadow:var(--shadow-sm); text-align:left; cursor:pointer;
+  display:flex; flex-direction:column; gap:6px; font-family:inherit; width:100%;
+  box-sizing:border-box;
+  transition:border-color .14s ease, box-shadow .14s ease;
+}
+.bzl-law-card:hover{ border-color:var(--primary); box-shadow:var(--shadow-md); }
+.bzl-law-card-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.bzl-law-card-name{ font-size:14.5px; font-weight:700; color:var(--text); }
+.bzl-law-card-cnt{
+  flex:none; font-size:11.5px; font-weight:600; color:var(--primary);
+  background:var(--primary-light); padding:2px 8px; border-radius:999px;
+}
+.bzl-law-card-meta{ font-size:12.5px; color:var(--muted); line-height:1.55; }
+.bzl-law-card-go{ font-size:12px; color:var(--primary); font-weight:500; margin-top:auto; padding-top:2px; }
+#bzlLaw .bzl-law-art-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:13px;
+  padding:14px 16px; box-shadow:var(--shadow-sm); margin-bottom:10px;
+}
+#bzlLaw .bzl-law-art-card .sec-title{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  font-size:14px; font-weight:700; color:var(--primary); margin:0 0 8px;
+}
+#bzlLaw .bzl-law-art-card .sch-actions{ display:flex; align-items:center; gap:8px; margin-top:10px; }
+
+/* 统一存档页（居中 .bzl-wrap + 卡片化 + 统一分段标签） */
+#bzlArchive .bzl-archive-wrap{
+  max-width:1120px; width:100%; margin:0 auto; padding:20px 28px 24px;
+  display:flex; flex-direction:column; gap:14px; box-sizing:border-box;
+}
+#bzlArchive .bzl-archive-head{ padding:0; margin:0; }
+#bzlArchive #sideDraftsView{
+  background:var(--surface); border:1px solid var(--border); border-radius:14px;
+  box-shadow:var(--shadow-sm); overflow:hidden;
+}
+#bzlArchive #sideDraftsView .side-drafts-head{ padding:12px 16px; }
+#bzlArchive #sideDraftsView .side-drafts-search{ min-width:210px; }
+#bzlArchive #sideDraftsView .sd-tabs{
+  display:inline-flex; align-items:center; gap:2px; padding:3px;
+  background:var(--input-bg); border:1px solid var(--border); border-radius:9px;
+}
+#bzlArchive #sideDraftsView .sd-tab{
+  border-radius:6px; padding:0 12px; height:28px; font-size:13px; font-weight:500;
+  color:var(--text-sub); border:0; background:transparent; box-shadow:none;
+}
+#bzlArchive #sideDraftsView .sd-tab.on{
+  background:var(--surface); color:var(--primary); font-weight:600;
+  box-shadow:0 1px 3px rgba(15,23,42,.12);
+}
+html.dark #bzlArchive #sideDraftsView .sd-tab.on{
+  background:#223047; color:#93C5FD;
+}
+#bzlArchive #sideDraftsView .side-drafts-list{ padding:12px 16px 14px; background:var(--surface); }
+#bzlArchive .bzl-archive-bzl{ margin:0; }
+#bzlArchive .bzl-archive-bzl-blk{
+  background:var(--surface); border:1px solid var(--border); border-radius:14px;
+  padding:14px 16px; box-shadow:var(--shadow-sm);
+}
+#bzlArchive .bzl-archive-bzl-blk + .bzl-archive-bzl-blk{ margin-top:14px; }
+#bzlArchive .bzl-archive-bzl-t{
+  font-size:14.5px; font-weight:700; color:var(--text); margin:0 0 8px;
+  display:flex; align-items:center; gap:8px;
+}
+#bzlArchive .bzl-archive-bzl-t::before{
+  content:""; width:3px; height:14px; border-radius:2px; background:var(--primary);
+}
+
+/* 统一哈希校验、照片排版、录屏取证容器宽度与卡片间距 */
+#bzlHash .bzl-hs-wrap{ max-width:1120px; }
+#bzlHash .bzl-hs-sec-t{ margin:0 0 10px; font-size:14.5px; font-weight:700; display:flex; align-items:center; gap:8px; }
+#bzlHash .bzl-hs-sec-t::before{ content:""; width:3px; height:14px; border-radius:2px; background:var(--primary); }
+#bzlHash .bzl-hs-row:first-of-type{ margin-top:0; }
+#bzlHash .bzl-hs-row:last-child{ margin-bottom:0; }
+#bzlHash .bzl-hs-cmp-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+@media (max-width:780px){ #bzlHash .bzl-hs-cmp-grid{ grid-template-columns:1fr; } }
+
+#bzlPhoto .bzl-ph-wrap{ max-width:1280px; width:100%; margin:0 auto; padding:20px 28px 24px; box-sizing:border-box; }
+#bzlPhoto .bzl-ph-set{ margin-bottom:10px; }
+#bzlPhoto .bzl-ph-card-list, #bzlPhoto .bzl-ph-card-prev{
+  background:var(--surface); border:1px solid var(--border); border-radius:14px;
+  padding:14px 16px; box-shadow:var(--shadow-sm);
+}
+#bzlPhoto .bzl-ph-sec-t{
+  font-size:14px; font-weight:700; color:var(--text); margin:0 0 10px;
+  display:flex; align-items:center; gap:8px;
+}
+#bzlPhoto .bzl-ph-sec-t::before{ content:""; width:3px; height:14px; border-radius:2px; background:var(--primary); }
+
+#bzlVideo .bzl-vd-step-h{
+  font-size:14.5px; font-weight:700; color:var(--text); margin:0 0 12px;
+  display:flex; align-items:center; gap:8px;
+}
+#bzlVideo .bzl-vd-step-h::before{ content:""; width:3px; height:14px; border-radius:2px; background:var(--primary); }
+#bzlVideo .bzl-vd-check-list{
+  background:var(--input-bg); border:1px solid var(--border); border-radius:10px;
+  padding:10px 12px; margin:10px 0 6px; font-size:13px; color:var(--text);
+  display:flex; flex-direction:column; gap:6px;
+}
+#bzlVideo .bzl-vd-check-list label{ display:flex; align-items:center; gap:7px; cursor:pointer; }
+
+/* 现勘页页签升级为统一分段控件，紧贴内容宽度不拉满整行 */
+#bzlXkTabs.bzl-seg{ margin:0 0 12px; align-self:flex-start; }
+#bzlXkTabs.bzl-seg .side-tab{
+  margin:0; border:0; max-width:none; padding:0 14px;
+}
+/* 现勘与电子提取附表行内微按钮保持紧凑，防止撑出表格列宽 */
+#bzlXiankan .bzl-xk-op .btn,
+#bzlExtract .bzl-ex-grid td .btn{
+  height:26px; min-height:26px; min-width:24px; padding:0 6px; font-size:12px; border-radius:6px !important;
+}
+/* 案件页单行页头：标题靠左，筛选与主按钮整体靠右紧凑对齐 */
+#bzlCases .bzl-case-head{ justify-content:space-between; }
+#bzlCases .bzl-case-head .bzl-case-search{ width:240px; flex:0 1 240px; min-width:160px; max-width:260px; }
+
+/* ============ 全局下拉框触发器与自定义浮层菜单统一美化 ============ */
+#appShell select:not(.csel-native),
+#appDlg select:not(.csel-native),
+.mask select:not(.csel-native){
+  appearance:none;
+  -webkit-appearance:none;
+  background-color:var(--surface);
+  border:1px solid var(--border-strong, var(--border));
+  border-radius:8px;
+  height:34px;
+  min-height:34px;
+  padding:0 32px 0 11px;
+  font-size:13.5px;
+  line-height:32px;
+  color:var(--text);
+  font-family:inherit;
+  cursor:pointer;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%2364748B' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 10px center;
+  background-size:12px 12px;
+  transition:border-color .14s ease, box-shadow .14s ease, background-color .14s ease;
+}
+#appShell select:not(.csel-native):hover,
+#appDlg select:not(.csel-native):hover,
+.mask select:not(.csel-native):hover{
+  border-color:var(--primary);
+}
+#appShell select:not(.csel-native):focus,
+#appShell select:not(.csel-native).bzl-sel-open,
+#appDlg select:not(.csel-native):focus,
+#appDlg select:not(.csel-native).bzl-sel-open,
+.mask select:not(.csel-native):focus,
+.mask select:not(.csel-native).bzl-sel-open{
+  border-color:var(--primary) !important;
+  outline:none;
+  box-shadow:0 0 0 3px var(--bzl-focus-ring);
+  background-color:var(--input-focus, var(--surface));
+}
+#appShell select:not(.csel-native).bzl-sel-open,
+#appDlg select:not(.csel-native).bzl-sel-open,
+.mask select:not(.csel-native).bzl-sel-open{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 7.75L6 4.25L9.5 7.75' stroke='%23164E8E' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+#appShell select:not(.csel-native):disabled,
+#appDlg select:not(.csel-native):disabled,
+.mask select:not(.csel-native):disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+/* 顶栏紧凑归案下拉框保持 30px 高度 */
+#bzlToolbar .bzl-case-sel{
+  height:30px;
+  min-height:30px;
+  line-height:28px;
+  font-size:13px;
+  padding:0 28px 0 10px;
+}
+html.dark #appShell select:not(.csel-native),
+html.dark #appDlg select:not(.csel-native),
+html.dark .mask select:not(.csel-native){
+  background-color:var(--input-bg);
+  border-color:#334563;
+  box-shadow:0 1px 2px rgba(0,0,0,.22);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%2394A3B8' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+html.dark #appShell select:not(.csel-native).bzl-sel-open,
+html.dark #appDlg select:not(.csel-native).bzl-sel-open,
+html.dark .mask select:not(.csel-native).bzl-sel-open{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 7.75L6 4.25L9.5 7.75' stroke='%2393C5FD' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* 自定义下拉浮层菜单 */
+@keyframes bzlSelIn{
+  from{ opacity:0; transform:translateY(-4px) scale(.985); }
+  to{ opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes bzlSelInUp{
+  from{ opacity:0; transform:translateY(4px) scale(.985); }
+  to{ opacity:1; transform:translateY(0) scale(1); }
+}
+.bzl-sel-pop{
+  position:fixed;
+  z-index:10050;
+  box-sizing:border-box;
+  background:var(--surface, #FFFFFF);
+  border:1px solid var(--border-strong, #CBD5E1);
+  border-radius:10px;
+  padding:5px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  box-shadow:0 10px 28px rgba(15,23,42,.15), 0 2px 6px rgba(15,23,42,.06);
+  animation:bzlSelIn .13s cubic-bezier(.16,1,.3,1) both;
+  transform-origin:top left;
+  user-select:none;
+}
+.bzl-sel-pop.up{
+  animation:bzlSelInUp .13s cubic-bezier(.16,1,.3,1) both;
+  transform-origin:bottom left;
+}
+.bzl-sel-pop::-webkit-scrollbar{ width:6px; }
+.bzl-sel-pop::-webkit-scrollbar-track{ background:transparent; margin:4px 0; }
+.bzl-sel-pop::-webkit-scrollbar-thumb{ background:rgba(100,116,139,.32); border-radius:999px; }
+.bzl-sel-pop::-webkit-scrollbar-thumb:hover{ background:rgba(100,116,139,.5); }
+.bzl-sel-pop::-webkit-scrollbar-button{ display:none; width:0; height:0; }
+
+.bzl-sel-grp{
+  padding:6px 10px 3px;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--muted, #64748B);
+  letter-spacing:.3px;
+}
+.bzl-sel-opt{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:32px;
+  padding:6px 10px;
+  border-radius:7px;
+  font-size:13.5px;
+  line-height:1.4;
+  color:var(--text, #0F172A);
+  cursor:pointer;
+  transition:background-color .1s ease, color .1s ease;
+}
+.bzl-sel-txt{
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.bzl-sel-tick{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--primary, #164E8E);
+}
+.bzl-sel-opt.active,
+.bzl-sel-opt:hover{
+  background:var(--primary-light, #EBF3FC);
+  color:var(--primary, #164E8E);
+}
+.bzl-sel-opt.selected{
+  font-weight:600;
+  color:var(--primary, #164E8E);
+  background:var(--primary-light, #EBF3FC);
+}
+.bzl-sel-opt.disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  pointer-events:none;
+}
+.bzl-sel-empty{
+  padding:10px 12px;
+  font-size:13px;
+  color:var(--muted, #64748B);
+  text-align:center;
+}
+html.dark .bzl-sel-pop{
+  background:#1B2436;
+  border-color:#334563;
+  box-shadow:0 12px 32px rgba(0,0,0,.48), 0 2px 8px rgba(0,0,0,.28);
+}
+html.dark .bzl-sel-opt{ color:#E2E8F0; }
+html.dark .bzl-sel-opt.active,
+html.dark .bzl-sel-opt:hover{
+  background:rgba(59,130,246,.2);
+  color:#BFDBFE;
+}
+html.dark .bzl-sel-opt.selected{
+  background:rgba(59,130,246,.22);
+  color:#93C5FD;
+}
+html.dark .bzl-sel-tick{ color:#93C5FD; }
+html.eye:not(.dark) .bzl-sel-pop{
+  background:#FAF8F2;
+  border-color:#D8D2C2;
+}
+
+/* 同步美化哈希校验等页的文件选择按钮，与统一按钮风格一致 */
+#bzlHash .bzl-hs-file{
+  font-size:13px;
+  color:var(--text-sub);
+  max-width:340px;
+}
+#bzlHash .bzl-hs-file::file-selector-button,
+#bzlHash .bzl-hs-file::-webkit-file-upload-button{
+  height:32px;
+  padding:0 12px;
+  margin-right:10px;
+  border-radius:8px;
+  border:1px solid var(--border-strong, var(--border));
+  background:var(--surface);
+  color:var(--text);
+  font-family:inherit;
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition:border-color .14s ease, color .14s ease, background-color .14s ease;
+}
+#bzlHash .bzl-hs-file::file-selector-button:hover,
+#bzlHash .bzl-hs-file::-webkit-file-upload-button:hover{
+  border-color:var(--primary);
+  color:var(--primary);
+  background:var(--primary-light);
+}
+
+/* ============ 打印输出绝对隔离：无论护眼或夜间模式，打印一律白底黑字 ============ */
+@media print{
+  html, html.dark, html.eye, body, #appShell, #printArea{
+    background:#FFFFFF !important;
+    color:#000000 !important;
+    color-scheme:light !important;
+  }
+  .bzl-theme-pill, .bzl-viewbar, .bzl-sidebar{ display:none !important; }
+}

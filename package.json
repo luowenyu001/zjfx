@@ -1,0 +1,18 @@
+{
+  "name": "kuanlu",
+  "productName": "款路资金分析",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "build:win": "node tools/build-windows.cjs"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.18.0"
+  },
+  "devDependencies": {
+    "electron": "45.6.2"
+  }
+}

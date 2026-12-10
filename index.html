@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'">
+  <title>款路资金分析</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="theme-v4.css">
+  <link rel="stylesheet" href="kuanlu.css">
+</head>
+<body>
+  <header class="kuanlu-header">
+    <button type="button" id="home" class="kuanlu-brand">款路资金分析</button>
+    <nav aria-label="资金数据">
+      <button type="button" id="import" class="btn">迁移数据</button>
+      <button type="button" id="backup" class="btn">备份</button>
+    </nav>
+  </header>
+  <main id="appShell"><div id="appMainCol"></div></main>
+  <p id="notice" class="kuanlu-notice" role="status" hidden></p>
+  <dialog id="action">
+    <form id="action-form">
+      <h2 id="action-title"></h2>
+      <label id="action-field"><span></span><input id="action-value" required autocomplete="off" maxlength="256"></label>
+      <label id="action-file-label" hidden>款路迁移包 <input type="file" id="action-file" accept=".kuanlu"></label>
+      <label id="action-repeat-label" hidden>再次输入密码 <input type="password" id="action-repeat" autocomplete="new-password" maxlength="256"></label>
+      <p role="status" id="action-status"></p>
+      <div class="kuanlu-actions"><button type="button" class="btn" id="action-cancel">取消</button><button type="submit" class="btn primary" id="action-submit">确定</button></div>
+    </form>
+  </dialog>
+  <script src="vendor/xlsx.full.min.js" defer></script>
+  <script src="lib/bzl-common.js" defer></script>
+  <script src="lib/bzl-ocr.js" defer></script>
+  <script src="lib/bzl-zijin.js" defer></script>
+  <script src="lib/bzl-zijin-property.js" defer></script>
+  <script src="renderer.js" defer></script>
+</body>
+</html>
